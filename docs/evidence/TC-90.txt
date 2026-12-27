@@ -1,0 +1,5 @@
+TC-90 Missing CSRF token
+2026-12-27T14:56:56.836Z
+
+POST /api/feedback {"subject":"x","message":"x","category":"Facilities"}
+-> 403 {"error":"Invalid or missing CSRF token.","message":"Invalid or missing CSRF token."}

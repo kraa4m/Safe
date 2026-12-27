@@ -1,5 +1,5 @@
 TC-06 Sign-up name: with ñ
-2026-12-26T14:43:19.201Z
+2026-12-27T14:56:54.614Z
 
-POST /api/auth/register {"name":"Niño Peña","email":"n5.my4j4ing@example.test","password":"***"}
--> 201 {"user":{"id":"454aa5c2-fad1-4fd4-bd23-b97328bc9c0b","name":"Niño Peña","email":"n5.my4j4ing@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}
+POST /api/auth/register {"name":"Niño Peña","email":"n5.my5z1uc4@example.test","password":"***"}
+-> 201 {"user":{"id":"301ff014-e6cf-43b0-9593-29ecd97c312b","name":"Niño Peña","email":"n5.my5z1uc4@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}

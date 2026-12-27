@@ -1,5 +1,5 @@
 TC-63 Sign-up e-mail: empty
-2026-12-26T14:43:20.569Z
+2026-12-27T14:56:56.076Z
 
 POST /api/auth/register {"name":"Test User","email":"","password":"***"}
 -> 400 {"error":"A valid email address is required.","message":"A valid email address is required."}

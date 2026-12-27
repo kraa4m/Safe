@@ -1,5 +1,5 @@
 TC-48 Staff account name: maximum
-2026-12-26T14:43:19.886Z
+2026-12-27T14:56:55.374Z
 
-POST /api/admin/stakeholders {"name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","email":"st3.my4j4ing@example.test","password":"***","role":"mict"}
--> 201 {"user":{"id":"41379909-3207-4f98-b2dc-bc07bed156ba","name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","email":"st3.my4j4ing@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}
+POST /api/admin/stakeholders {"name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","email":"st3.my5z1uc4@example.test","password":"***","role":"mict"}
+-> 201 {"user":{"id":"4032bc0e-18d7-4d63-adcc-7d79427b3412","name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","email":"st3.my5z1uc4@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}

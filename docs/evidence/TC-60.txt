@@ -1,5 +1,5 @@
 TC-60 Staff password length 12
-2026-12-26T14:43:20.469Z
+2026-12-27T14:56:55.977Z
 
-POST /api/admin/stakeholders {"name":"Test Staff","email":"sp12.my4j4ing@example.test","password":"***","role":"mict"}
--> 201 {"user":{"id":"0addee8c-1874-40a7-8e8b-a22852130816","name":"Test Staff","email":"sp12.my4j4ing@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}
+POST /api/admin/stakeholders {"name":"Test Staff","email":"sp12.my5z1uc4@example.test","password":"***","role":"mict"}
+-> 201 {"user":{"id":"d8d690d7-6c4b-43f0-9788-115fe3601859","name":"Test Staff","email":"sp12.my5z1uc4@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}

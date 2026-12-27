@@ -1,5 +1,5 @@
 TC-69 Wrong password
-2026-12-26T14:43:20.978Z
+2026-12-27T14:56:56.433Z
 
-POST /api/auth/login {"email":"s1.my4j4ing@example.test","password":"***"}
+POST /api/auth/login {"email":"s1.my5z1uc4@example.test","password":"***"}
 -> 401 {"error":"The email or password is incorrect.","message":"The email or password is incorrect."}

@@ -1,5 +1,5 @@
 TC-47 Staff account name: minimum
-2026-12-26T14:43:19.804Z
+2026-12-27T14:56:55.273Z
 
-POST /api/admin/stakeholders {"name":"aa","email":"st2.my4j4ing@example.test","password":"***","role":"mict"}
--> 201 {"user":{"id":"8faa7d3c-b46c-4bf9-bcf4-d4921e08a4f7","name":"aa","email":"st2.my4j4ing@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}
+POST /api/admin/stakeholders {"name":"aa","email":"st2.my5z1uc4@example.test","password":"***","role":"mict"}
+-> 201 {"user":{"id":"f2da3b07-f9e7-4c96-9279-48544b3b630c","name":"aa","email":"st2.my5z1uc4@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}

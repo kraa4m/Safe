@@ -1,5 +1,5 @@
 TC-53 Sign-up password length 0
-2026-12-26T14:43:20.160Z
+2026-12-27T14:56:55.672Z
 
-POST /api/auth/register {"name":"Test User","email":"p0.my4j4ing@example.test","password":"***"}
+POST /api/auth/register {"name":"Test User","email":"p0.my5z1uc4@example.test","password":"***"}
 -> 400 {"error":"Password must be between 8 and 128 characters.","message":"Password must be between 8 and 128 characters."}

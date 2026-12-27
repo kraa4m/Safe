@@ -8,13 +8,20 @@ if (!ADMIN_EMAIL || !ADMIN_PASSWORD) throw new Error('Set ADMIN_EMAIL and ADMIN_
 const run = Date.now().toString(36), PW = 'Password123', SPW = 'StaffTest12345';
 const mail = tag => `${tag}.${run}@example.test`;
 let log = [];
-async function api(method, path, body, cookie = '') {
-  const r = await fetch(BASE + path, { method, redirect: 'manual',
-    headers: { 'Content-Type': 'application/json', Cookie: cookie },
+const cookies = r => r.headers.getSetCookie().map(c => c.split(';')[0]);
+async function api(method, path, body, cookie = '', csrf = true) {
+  const headers = { 'Content-Type': 'application/json', Cookie: cookie };
+  if (csrf && !['GET', 'HEAD'].includes(method)) {
+    const t = await fetch(BASE + '/api/csrf-token', { headers: { Cookie: cookie } });
+    headers['X-CSRF-Token'] = (await t.json()).csrfToken;
+    const visitor = cookies(t).find(c => c.startsWith('safe_visitor='));
+    if (visitor) headers.Cookie = [cookie, visitor].filter(Boolean).join('; ');
+  }
+  const r = await fetch(BASE + path, { method, redirect: 'manual', headers,
     body: body === undefined ? undefined : JSON.stringify(body) });
   const text = await r.text(); let data = {}; try { data = JSON.parse(text); } catch {}
   log.push(`${method} ${path}${body ? ' ' + JSON.stringify(body).replace(/"password":"[^"]*"/, '"password":"***"') : ''}\n-> ${r.status} ${text.slice(0, 600)}`);
-  return { status: r.status, data, cookie: (r.headers.get('set-cookie') || '').split(';')[0] };
+  return { status: r.status, data, cookie: cookies(r).find(c => c.startsWith('safe_session=')) || '' };
 }
 const must = (r, what) => { if (r.status >= 300) throw new Error(`Setup failed (${what}): ${r.status}`); return r; };
 const register = (name, email, password = PW) => api('POST', '/api/auth/register', { name, email, password });
@@ -120,14 +127,23 @@ for (const c of cases) {
   if (!ok) { fails++; console.log('FAIL', c.id, c.title, '|', actual, c.def || '(no defect yet: log one)'); }
   const file = `docs/evidence/${c.id}.txt`;
   fs.writeFileSync(file, `${c.id} ${c.title}\n${new Date().toISOString()}\n\n${log.join('\n\n')}\n`);
-  rows.push([c.id, c.title, c.category, c.pre, c.steps, c.expected, c.req, '—', actual, ok ? 'Pass' : `Fail → ${c.def || 'DEF-___'}`, file]);
+  rows.push([c.id, c.title, c.category, c.pre, c.steps, c.expected, c.req, /^(Report (subject|message)|Invalid (category|urgency))/.test(c.title) ? '1' : '—', actual, ok ? 'Pass' : `Fail → ${c.def || 'DEF-___'}`, file]);
 }
+// CSRF
+{
+  log = [];
+  const r = await api('POST', '/api/feedback', { subject: 'x', message: 'x', category: 'Facilities' }, s1, false);
+  if (r.status !== 403) fails++;
+  fs.writeFileSync('docs/evidence/TC-90.txt', `TC-90 Missing CSRF token\n${new Date().toISOString()}\n\n${log.join('\n')}\n`);
+  rows.push(['TC-90', 'Missing CSRF token', 'Security', S, 'Send a report without the X-CSRF-Token header', 'Status 403; nothing saved', 'NFR-01', '3', `Status ${r.status}`, r.status === 403 ? 'Pass' : 'Fail → DEF-___', 'docs/evidence/TC-90.txt']);
+}
+let manualNo = 0;
 // manual cases: run these by hand in the browser
 for (const [title, category, pre, steps, expected, req] of [
   ['Submit a report without a mouse', 'Accessibility', S, 'Using only Tab, Shift+Tab, Space and Enter, submit a Facilities report', 'Report is submitted and focus is visible on every control', 'NFR-03'],
   ['Log in without a mouse', 'Accessibility', 'Account S1 exists', 'Using only the keyboard, log in from /onboarding.html', 'Portal opens and focus is visible on every control', 'NFR-03'],
   ['Typed values kept after rejection', 'Negative', 'Logged out', 'Sign up with name "Test User", an e-mail already registered, password "Password123"', 'Error is shown and all typed values remain', 'FR-01']]) {
-  const id = 'TC-' + String(rows.length + 1).padStart(2, '0');
+  const id = 'TC-' + String(cases.length + 1 + manualNo++).padStart(2, '0');
   rows.push([id, title, category, pre, steps, expected, req, '—', '', 'Not run', `docs/evidence/${id}.png`]);
 }
 const reqs = [['FR-01', 'Students register and log in', 'Must'], ['FR-02', 'Users submit feedback', 'Must'], ['FR-03', 'Anonymous reports hide the author', 'Must'],
@@ -138,4 +154,4 @@ for (const [id, t, p] of reqs) md += `| ${id} | ${t} | ${p} | ${rows.filter(r =>
 md += `\n## Cases\n\n| ID | Title | Category | Precondition | Steps | Expected result | Req. | AI | Actual | Result | Evidence |\n|${'---|'.repeat(11)}\n`;
 md += rows.map(r => '| ' + r.map(esc).join(' | ') + ' |').join('\n') + '\n\nPeer check (step 6): case ___ run cold by ___ on ___.\n';
 fs.writeFileSync('docs/testing/test-cases.md', md);
-console.log(`${cases.length} automated cases: ${cases.length - fails} pass, ${fails} fail; ${rows.length - cases.length} manual.`);
+console.log(`${cases.length + 1} automated cases: ${cases.length + 1 - fails} pass, ${fails} fail; ${manualNo} manual.`);

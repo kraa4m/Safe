@@ -1,5 +1,5 @@
 TC-10 Report subject: one character
-2026-12-26T14:43:19.463Z
+2026-12-27T14:56:54.832Z
 
 POST /api/feedback {"subject":"a","message":"Fan in Room 201 is broken","category":"Facilities"}
--> 201 {"feedback":{"id":"10e86bf5-99f0-4573-bdbf-f6cd5fcfd499","subject":"a","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:19.440Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+-> 201 {"feedback":{"id":"f3fb9b65-d770-4190-9aa8-5cb6e65df1b4","subject":"a","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-27T14:56:54.823Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}

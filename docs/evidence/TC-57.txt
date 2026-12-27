@@ -1,5 +1,5 @@
 TC-57 Sign-up password length 128
-2026-12-26T14:43:20.382Z
+2026-12-27T14:56:55.872Z
 
-POST /api/auth/register {"name":"Test User","email":"p128.my4j4ing@example.test","password":"***"}
--> 201 {"user":{"id":"d87a155b-0008-4551-8c0a-67dafdda99e2","name":"Test User","email":"p128.my4j4ing@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}
+POST /api/auth/register {"name":"Test User","email":"p128.my5z1uc4@example.test","password":"***"}
+-> 201 {"user":{"id":"8480a11a-d344-478f-a832-e86e518f18c2","name":"Test User","email":"p128.my5z1uc4@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}

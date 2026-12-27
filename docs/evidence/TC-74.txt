@@ -1,11 +1,11 @@
 TC-74 Anonymity kept when author comments
-2026-12-26T14:43:21.135Z
+2026-12-27T14:56:56.621Z
 
 POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Facilities","anonymous":true}
--> 201 {"feedback":{"id":"86e52bda-2c21-4c85-9d7d-51ed8634c71a","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"Normal","anonymous":true,"confidential":false,"author":"Anonymous Student","status":"Just Submitted","createdAt":"2026-12-26T14:43:21.107Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+-> 201 {"feedback":{"id":"287ee2cd-0de9-4f3d-bcb3-30c72874b074","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"Normal","anonymous":true,"confidential":false,"author":"Anonymous Student","status":"Just Submitted","createdAt":"2026-12-27T14:56:56.599Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
 
-POST /api/feedback/86e52bda-2c21-4c85-9d7d-51ed8634c71a/comments {"message":"follow up"}
--> 201 {"comment":{"id":"953a09ac-9160-4d78-9c9d-3b9a7519ab42","authorName":"Test Student One","message":"follow up","createdAt":"2026-12-26T14:43:21.116Z","isAdmin":false}}
+POST /api/feedback/287ee2cd-0de9-4f3d-bcb3-30c72874b074/comments {"message":"follow up"}
+-> 201 {"comment":{"id":"76b4e839-fa53-47e5-a2a8-c89b25e9c981","authorName":"Anonymous Student","message":"follow up","createdAt":"2026-12-27T14:56:56.611Z","isAdmin":false}}
 
-GET /api/feedback/86e52bda-2c21-4c85-9d7d-51ed8634c71a/comments
--> 200 {"comments":[{"id":"953a09ac-9160-4d78-9c9d-3b9a7519ab42","authorName":"Test Student One","message":"follow up","isAdmin":false,"createdAt":"2026-12-26T14:43:21.116Z"}]}
+GET /api/feedback/287ee2cd-0de9-4f3d-bcb3-30c72874b074/comments
+-> 200 {"comments":[{"id":"76b4e839-fa53-47e5-a2a8-c89b25e9c981","authorName":"Anonymous Student","message":"follow up","isAdmin":false,"createdAt":"2026-12-27T14:56:56.611Z"}]}

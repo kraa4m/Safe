@@ -1,8 +1,8 @@
 TC-79 mict updates Technical Support status
-2026-12-26T14:43:21.234Z
+2026-12-27T14:56:56.719Z
 
 POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Technical Support"}
--> 201 {"feedback":{"id":"fb5df53c-d05b-4d4a-bb46-639ef9df6c24","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Technical Support","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:21.223Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+-> 201 {"feedback":{"id":"eef0df08-0e35-4351-b8c8-85d607db8a08","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Technical Support","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-27T14:56:56.702Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
 
-PATCH /api/stakeholder/feedback/fb5df53c-d05b-4d4a-bb46-639ef9df6c24/status {"status":"In Progress"}
--> 200 {"id":"fb5df53c-d05b-4d4a-bb46-639ef9df6c24","status":"In Progress"}
+PATCH /api/stakeholder/feedback/eef0df08-0e35-4351-b8c8-85d607db8a08/status {"status":"In Progress"}
+-> 200 {"id":"eef0df08-0e35-4351-b8c8-85d607db8a08","status":"In Progress"}

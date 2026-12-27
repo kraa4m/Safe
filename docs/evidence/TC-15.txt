@@ -1,5 +1,5 @@
 TC-15 Report subject: leading/trailing spaces
-2026-12-26T14:43:19.509Z
+2026-12-27T14:56:54.881Z
 
 POST /api/feedback {"subject":"  Ana Cruz  ","message":"Fan in Room 201 is broken","category":"Facilities"}
--> 201 {"feedback":{"id":"d995a023-6097-408c-92a3-2d9550473a05","subject":"Ana Cruz","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:19.503Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+-> 201 {"feedback":{"id":"93a05d26-6ce0-4060-b35c-5a59e565d4c7","subject":"Ana Cruz","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-27T14:56:54.874Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}

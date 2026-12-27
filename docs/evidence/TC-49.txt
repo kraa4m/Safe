@@ -1,5 +1,5 @@
 TC-49 Staff account name: maximum + 1
-2026-12-26T14:43:19.892Z
+2026-12-27T14:56:55.380Z
 
-POST /api/admin/stakeholders {"name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","email":"st4.my4j4ing@example.test","password":"***","role":"mict"}
+POST /api/admin/stakeholders {"name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","email":"st4.my5z1uc4@example.test","password":"***","role":"mict"}
 -> 400 {"error":"Name must be between 2 and 100 characters.","message":"Name must be between 2 and 100 characters."}

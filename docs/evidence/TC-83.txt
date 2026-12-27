@@ -1,8 +1,8 @@
 TC-83 S2 cannot read a confidential report
-2026-12-26T14:43:21.308Z
+2026-12-27T14:56:56.810Z
 
 POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Guidance & Personal"}
--> 201 {"feedback":{"id":"965c8c33-4edb-40e6-ab28-afbec807aaa0","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Guidance & Personal","urgency":"Normal","anonymous":false,"confidential":true,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:21.298Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+-> 201 {"feedback":{"id":"b4daa115-b74b-4c96-8a16-e4ea257f5570","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Guidance & Personal","urgency":"Normal","anonymous":false,"confidential":true,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-27T14:56:56.800Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
 
-GET /api/feedback/965c8c33-4edb-40e6-ab28-afbec807aaa0/comments
+GET /api/feedback/b4daa115-b74b-4c96-8a16-e4ea257f5570/comments
 -> 404 {"error":"Feedback not found.","message":"Feedback not found."}

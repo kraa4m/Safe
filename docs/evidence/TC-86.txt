@@ -1,5 +1,5 @@
 TC-86 Malformed session cookie
-2026-12-26T14:43:21.328Z
+2026-12-27T14:56:56.833Z
 
 GET /api/auth/me
 -> 500 {"error":"An unexpected server error occurred.","message":"An unexpected server error occurred."}
