@@ -1,0 +1,5 @@
+TC-66 Sign-up e-mail: 255 characters
+2026-12-26T14:43:20.701Z
+
+POST /api/auth/register {"name":"Test User","email":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa.my4j4ing@example.test","password":"***"}
+-> 400 {"error":"A valid email address is required.","message":"A valid email address is required."}

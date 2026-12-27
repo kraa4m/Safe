@@ -1,0 +1,5 @@
+TC-48 Staff account name: maximum
+2026-12-26T14:43:19.886Z
+
+POST /api/admin/stakeholders {"name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","email":"st3.my4j4ing@example.test","password":"***","role":"mict"}
+-> 201 {"user":{"id":"41379909-3207-4f98-b2dc-bc07bed156ba","name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","email":"st3.my4j4ing@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}

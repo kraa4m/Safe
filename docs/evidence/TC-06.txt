@@ -1,0 +1,5 @@
+TC-06 Sign-up name: with ñ
+2026-12-26T14:43:19.201Z
+
+POST /api/auth/register {"name":"Niño Peña","email":"n5.my4j4ing@example.test","password":"***"}
+-> 201 {"user":{"id":"454aa5c2-fad1-4fd4-bd23-b97328bc9c0b","name":"Niño Peña","email":"n5.my4j4ing@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}

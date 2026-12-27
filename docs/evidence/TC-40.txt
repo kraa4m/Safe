@@ -1,0 +1,5 @@
+TC-40 Profile department: maximum
+2026-12-26T14:43:19.690Z
+
+PATCH /api/profile {"name":"Test Student Two","email":"s2.my4j4ing@example.test","department":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+-> 200 {"user":{"id":"f07f34e2-eaca-450b-b1d4-e5b5cf5e81fe","name":"Test Student Two","email":"s2.my4j4ing@example.test","department":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","role":"user","roleLabel":"Student"}}

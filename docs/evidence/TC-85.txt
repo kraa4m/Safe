@@ -1,0 +1,5 @@
+TC-85 Student cannot use the admin list
+2026-12-26T14:43:21.323Z
+
+GET /api/admin/feedback
+-> 403 {"error":"Administrator access is required.","message":"Administrator access is required."}

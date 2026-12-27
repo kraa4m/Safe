@@ -1,0 +1,8 @@
+TC-81 admin updates Academic status
+2026-12-26T14:43:21.265Z
+
+POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Academic"}
+-> 201 {"feedback":{"id":"95986805-c1eb-4a77-abdb-318d8b36814a","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Academic","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:21.254Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+
+PATCH /api/admin/feedback/95986805-c1eb-4a77-abdb-318d8b36814a/status {"status":"In Progress"}
+-> 200 {"id":"95986805-c1eb-4a77-abdb-318d8b36814a","status":"In Progress"}

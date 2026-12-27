@@ -1,0 +1,5 @@
+TC-07 Sign-up name: O'Brien
+2026-12-26T14:43:19.312Z
+
+POST /api/auth/register {"name":"O'Brien","email":"n6.my4j4ing@example.test","password":"***"}
+-> 201 {"user":{"id":"2a6a4678-5ff7-46c5-832c-5d7dd4fa79a1","name":"O'Brien","email":"n6.my4j4ing@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}

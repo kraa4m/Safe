@@ -1,0 +1,5 @@
+TC-75 Guidance page opens
+2026-12-26T14:43:21.140Z
+
+GET /guidance.html
+-> 404 {"error":"File not found."}

@@ -1,0 +1,5 @@
+TC-16 Report message: empty
+2026-12-26T14:43:19.514Z
+
+POST /api/feedback {"subject":"Broken fan","message":"","category":"Facilities"}
+-> 400 {"error":"Message must be between 1 and 800 characters.","message":"Message must be between 1 and 800 characters."}

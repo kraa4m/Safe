@@ -1,0 +1,5 @@
+TC-29 Comment: leading/trailing spaces
+2026-12-26T14:43:19.619Z
+
+POST /api/feedback/d38152c6-93b4-4e8f-bef7-fe13e98e5d48/comments {"message":"  Ana Cruz  "}
+-> 201 {"comment":{"id":"d8ad5df0-fd52-4be9-bfe3-e125fe57b6b6","authorName":"Test Student Two","message":"Ana Cruz","createdAt":"2026-12-26T14:43:19.615Z","isAdmin":false}}

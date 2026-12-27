@@ -1,0 +1,5 @@
+TC-56 Sign-up password length 8
+2026-12-26T14:43:20.285Z
+
+POST /api/auth/register {"name":"Test User","email":"p8.my4j4ing@example.test","password":"***"}
+-> 201 {"user":{"id":"ab28c2da-a28b-4576-828b-8cf85dcce96a","name":"Test User","email":"p8.my4j4ing@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}

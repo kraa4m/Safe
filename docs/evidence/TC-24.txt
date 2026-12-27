@@ -1,0 +1,5 @@
+TC-24 Comment: one character
+2026-12-26T14:43:19.583Z
+
+POST /api/feedback/d38152c6-93b4-4e8f-bef7-fe13e98e5d48/comments {"message":"a"}
+-> 201 {"comment":{"id":"50f7dc04-7cf7-4f9b-ac46-84331f93f05c","authorName":"Test Student Two","message":"a","createdAt":"2026-12-26T14:43:19.579Z","isAdmin":false}}

@@ -1,0 +1,5 @@
+TC-12 Report subject: maximum + 1
+2026-12-26T14:43:19.481Z
+
+POST /api/feedback {"subject":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","message":"Fan in Room 201 is broken","category":"Facilities"}
+-> 400 {"error":"Subject must be between 1 and 100 characters.","message":"Subject must be between 1 and 100 characters."}

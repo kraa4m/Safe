@@ -1,0 +1,8 @@
+TC-77 gsu updates Cafeteria & Dining status
+2026-12-26T14:43:21.207Z
+
+POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Cafeteria & Dining"}
+-> 201 {"feedback":{"id":"24650712-d8e6-44b5-9f01-259cb0d44f15","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Cafeteria & Dining","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:21.196Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+
+PATCH /api/gsu/feedback/24650712-d8e6-44b5-9f01-259cb0d44f15/status {"status":"In Progress"}
+-> 403 {"error":"Your account cannot manage reports in this category.","message":"Your account cannot manage reports in this category."}

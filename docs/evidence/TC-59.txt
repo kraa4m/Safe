@@ -1,0 +1,5 @@
+TC-59 Staff password length 11
+2026-12-26T14:43:20.391Z
+
+POST /api/admin/stakeholders {"name":"Test Staff","email":"sp11.my4j4ing@example.test","password":"***","role":"mict"}
+-> 400 {"error":"Password must be between 12 and 128 characters.","message":"Password must be between 12 and 128 characters."}

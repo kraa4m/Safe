@@ -1,0 +1,5 @@
+TC-67 Sign-up e-mail: with outer spaces
+2026-12-26T14:43:20.821Z
+
+POST /api/auth/register {"name":"Test User","email":"  sp.my4j4ing@example.test  ","password":"***"}
+-> 201 {"user":{"id":"cfda2d4c-094d-405e-82d3-7b9ed64cfe40","name":"Test User","email":"sp.my4j4ing@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}

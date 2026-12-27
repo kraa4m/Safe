@@ -1,0 +1,5 @@
+TC-68 Valid log in
+2026-12-26T14:43:20.904Z
+
+POST /api/auth/login {"email":"s1.my4j4ing@example.test","password":"***"}
+-> 200 {"user":{"id":"946c671d-d97f-4228-bff1-81945be3f3c9","name":"Test Student One","email":"s1.my4j4ing@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}

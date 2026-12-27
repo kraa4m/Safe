@@ -1,0 +1,5 @@
+TC-47 Staff account name: minimum
+2026-12-26T14:43:19.804Z
+
+POST /api/admin/stakeholders {"name":"aa","email":"st2.my4j4ing@example.test","password":"***","role":"mict"}
+-> 201 {"user":{"id":"8faa7d3c-b46c-4bf9-bcf4-d4921e08a4f7","name":"aa","email":"st2.my4j4ing@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}
