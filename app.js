@@ -752,7 +752,7 @@ async function handleApi(request, response, url) {
     const commentsMatch = pathname.match(/^\/api\/feedback\/([0-9a-f-]+)\/comments$/i);
     if (commentsMatch && request.method === 'GET') {
         const [items] = await pool.execute(
-            'SELECT id, user_id, is_confidential FROM feedback WHERE id = ?',
+            'SELECT id, user_id, anonymous, is_confidential FROM feedback WHERE id = ?',
             [commentsMatch[1]]
         );
         if (!items.length) throw fail(404, 'Feedback not found.');
@@ -763,13 +763,15 @@ async function handleApi(request, response, url) {
             }
         }
         const [comments] = await pool.execute(
-            `SELECT id, author_name AS authorName, message, is_admin AS isAdmin, created_at AS createdAt
+            `SELECT id, user_id AS userId, author_name AS authorName, message, is_admin AS isAdmin, created_at AS createdAt
              FROM comments WHERE feedback_id = ? ORDER BY created_at ASC`,
             [commentsMatch[1]]
         );
         return sendJson(response, 200, {
-            comments: comments.map(comment => ({
+            comments: comments.map(({ userId, ...comment }) => ({
                 ...comment,
+                authorName: items[0].anonymous && userId === items[0].user_id
+                    ? 'Anonymous Student' : comment.authorName,
                 isAdmin: Boolean(comment.isAdmin),
                 createdAt: new Date(comment.createdAt).toISOString()
             }))
@@ -779,7 +781,7 @@ async function handleApi(request, response, url) {
     if (commentsMatch && request.method === 'POST') {
         const user = await requireUser(request);
         const [items] = await pool.execute(
-            'SELECT id, user_id, is_confidential FROM feedback WHERE id = ?',
+            'SELECT id, user_id, anonymous, is_confidential FROM feedback WHERE id = ?',
             [commentsMatch[1]]
         );
         if (!items.length) throw fail(404, 'Feedback not found.');
@@ -791,7 +793,8 @@ async function handleApi(request, response, url) {
         const message = validateText(body.message, 'Comment', 500);
         const comment = {
             id: randomUUID(),
-            authorName: user.name,
+            authorName: items[0].anonymous && user.id === items[0].user_id
+                ? 'Anonymous Student' : user.name,
             message,
             createdAt: new Date()
         };
