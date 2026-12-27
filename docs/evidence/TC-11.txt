@@ -1,0 +1,5 @@
+TC-11 Report subject: maximum
+2026-12-26T14:43:19.476Z
+
+POST /api/feedback {"subject":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","message":"Fan in Room 201 is broken","category":"Facilities"}
+-> 201 {"feedback":{"id":"64906fbd-2cd0-419b-9ea5-a44ec9716f2a","subject":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:19.467Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}

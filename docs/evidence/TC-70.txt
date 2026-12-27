@@ -1,0 +1,5 @@
+TC-70 Duplicate e-mail
+2026-12-26T14:43:21.086Z
+
+POST /api/auth/register {"name":"Test User","email":"s1.my4j4ing@example.test","password":"***"}
+-> 409 {"error":"An account with this email already exists.","message":"An account with this email already exists."}

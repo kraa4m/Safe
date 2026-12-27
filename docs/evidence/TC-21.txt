@@ -1,0 +1,5 @@
+TC-21 Report message: O'Brien
+2026-12-26T14:43:19.559Z
+
+POST /api/feedback {"subject":"Broken fan","message":"O'Brien","category":"Facilities"}
+-> 201 {"feedback":{"id":"2df2f961-e7e4-44d1-83b2-336d6609a2ff","subject":"Broken fan","message":"O'Brien","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:19.553Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}

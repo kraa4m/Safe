@@ -1,0 +1,8 @@
+TC-76 gsu updates Facilities status
+2026-12-26T14:43:21.193Z
+
+POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Facilities"}
+-> 201 {"feedback":{"id":"58ef8984-a7d7-4564-86b6-5c7d61c4cf1e","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:21.144Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+
+PATCH /api/gsu/feedback/58ef8984-a7d7-4564-86b6-5c7d61c4cf1e/status {"status":"In Progress"}
+-> 200 {"id":"58ef8984-a7d7-4564-86b6-5c7d61c4cf1e","status":"In Progress"}

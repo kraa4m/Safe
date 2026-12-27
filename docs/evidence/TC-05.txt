@@ -1,0 +1,5 @@
+TC-05 Sign-up name: maximum + 1
+2026-12-26T14:43:19.096Z
+
+POST /api/auth/register {"name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","email":"n4.my4j4ing@example.test","password":"***"}
+-> 400 {"error":"Name must be between 2 and 100 characters.","message":"Name must be between 2 and 100 characters."}

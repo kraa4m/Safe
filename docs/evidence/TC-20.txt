@@ -1,0 +1,5 @@
+TC-20 Report message: with ñ
+2026-12-26T14:43:19.550Z
+
+POST /api/feedback {"subject":"Broken fan","message":"Niño Peña","category":"Facilities"}
+-> 201 {"feedback":{"id":"664d8fbd-ce52-4504-b671-1a275bbb4aa1","subject":"Broken fan","message":"Niño Peña","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:19.544Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}

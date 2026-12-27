@@ -1,0 +1,5 @@
+TC-50 Staff account name: with ñ
+2026-12-26T14:43:20.000Z
+
+POST /api/admin/stakeholders {"name":"Niño Peña","email":"st5.my4j4ing@example.test","password":"***","role":"mict"}
+-> 201 {"user":{"id":"8e1925b3-3f24-4ae0-95ff-1165ad3c316d","name":"Niño Peña","email":"st5.my4j4ing@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}

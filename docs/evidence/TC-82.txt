@@ -1,0 +1,11 @@
+TC-82 Upvote toggles off
+2026-12-26T14:43:21.295Z
+
+POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Facilities"}
+-> 201 {"feedback":{"id":"23bf9620-d1ca-47fe-888b-f7f238623784","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:21.267Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+
+POST /api/feedback/23bf9620-d1ca-47fe-888b-f7f238623784/vote
+-> 200 {"votes":1,"voted":true}
+
+POST /api/feedback/23bf9620-d1ca-47fe-888b-f7f238623784/vote
+-> 200 {"votes":0,"voted":false}

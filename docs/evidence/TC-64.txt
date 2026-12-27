@@ -1,0 +1,5 @@
+TC-64 Sign-up e-mail: one character
+2026-12-26T14:43:20.573Z
+
+POST /api/auth/register {"name":"Test User","email":"a","password":"***"}
+-> 400 {"error":"A valid email address is required.","message":"A valid email address is required."}

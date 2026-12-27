@@ -1,0 +1,5 @@
+TC-61 Staff password length 128
+2026-12-26T14:43:20.561Z
+
+POST /api/admin/stakeholders {"name":"Test Staff","email":"sp128.my4j4ing@example.test","password":"***","role":"mict"}
+-> 201 {"user":{"id":"f64c48b0-36a5-43af-b43b-8623d24a986d","name":"Test Staff","email":"sp128.my4j4ing@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}

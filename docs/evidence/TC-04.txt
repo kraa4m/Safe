@@ -1,0 +1,5 @@
+TC-04 Sign-up name: maximum
+2026-12-26T14:43:19.093Z
+
+POST /api/auth/register {"name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","email":"n3.my4j4ing@example.test","password":"***"}
+-> 201 {"user":{"id":"ad7112f5-a41c-4711-bf9d-728f06dc95f4","name":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa","email":"n3.my4j4ing@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}

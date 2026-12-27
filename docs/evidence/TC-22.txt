@@ -1,0 +1,5 @@
+TC-22 Report message: leading/trailing spaces
+2026-12-26T14:43:19.568Z
+
+POST /api/feedback {"subject":"Broken fan","message":"  Ana Cruz  ","category":"Facilities"}
+-> 201 {"feedback":{"id":"558cc39a-03a5-40dd-86fd-b813df81125d","subject":"Broken fan","message":"Ana Cruz","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:19.562Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}

@@ -1,0 +1,5 @@
+TC-09 Report subject: empty
+2026-12-26T14:43:19.436Z
+
+POST /api/feedback {"subject":"","message":"Fan in Room 201 is broken","category":"Facilities"}
+-> 400 {"error":"Subject must be between 1 and 100 characters.","message":"Subject must be between 1 and 100 characters."}

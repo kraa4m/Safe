@@ -1,0 +1,5 @@
+TC-36 Profile name: O'Brien
+2026-12-26T14:43:19.663Z
+
+PATCH /api/profile {"name":"O'Brien","email":"s2.my4j4ing@example.test","department":"BSIT"}
+-> 200 {"user":{"id":"f07f34e2-eaca-450b-b1d4-e5b5cf5e81fe","name":"O'Brien","email":"s2.my4j4ing@example.test","department":"BSIT","role":"user","roleLabel":"Student"}}

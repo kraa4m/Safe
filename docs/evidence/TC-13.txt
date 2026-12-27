@@ -1,0 +1,5 @@
+TC-13 Report subject: with ñ
+2026-12-26T14:43:19.490Z
+
+POST /api/feedback {"subject":"Niño Peña","message":"Fan in Room 201 is broken","category":"Facilities"}
+-> 201 {"feedback":{"id":"fb86515e-2c70-436e-bb91-14fb84372906","subject":"Niño Peña","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:19.484Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}

@@ -1,0 +1,5 @@
+TC-03 Sign-up name: minimum
+2026-12-26T14:43:19.016Z
+
+POST /api/auth/register {"name":"aa","email":"n2.my4j4ing@example.test","password":"***"}
+-> 201 {"user":{"id":"6fd609e8-2dfa-4b9d-81bc-722cccf6f034","name":"aa","email":"n2.my4j4ing@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}

@@ -1,0 +1,8 @@
+TC-80 guidance updates Guidance & Personal status
+2026-12-26T14:43:21.250Z
+
+POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Guidance & Personal"}
+-> 201 {"feedback":{"id":"d80751b4-f086-4818-b2ae-5aee0c702e33","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Guidance & Personal","urgency":"Normal","anonymous":false,"confidential":true,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:21.238Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+
+PATCH /api/stakeholder/feedback/d80751b4-f086-4818-b2ae-5aee0c702e33/status {"status":"In Progress"}
+-> 200 {"id":"d80751b4-f086-4818-b2ae-5aee0c702e33","status":"In Progress"}

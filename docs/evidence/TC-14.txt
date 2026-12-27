@@ -1,0 +1,5 @@
+TC-14 Report subject: O'Brien
+2026-12-26T14:43:19.499Z
+
+POST /api/feedback {"subject":"O'Brien","message":"Fan in Room 201 is broken","category":"Facilities"}
+-> 201 {"feedback":{"id":"e3d7c1cc-9c9a-4f78-b57e-df3e166ce7ed","subject":"O'Brien","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:19.493Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}

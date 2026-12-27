@@ -1,0 +1,5 @@
+TC-38 Profile department: empty
+2026-12-26T14:43:19.675Z
+
+PATCH /api/profile {"name":"Test Student Two","email":"s2.my4j4ing@example.test","department":""}
+-> 400 {"error":"Department must be between 1 and 120 characters.","message":"Department must be between 1 and 120 characters."}

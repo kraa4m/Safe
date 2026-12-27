@@ -1,0 +1,5 @@
+TC-08 Sign-up name: leading/trailing spaces
+2026-12-26T14:43:19.430Z
+
+POST /api/auth/register {"name":"  Ana Cruz  ","email":"n7.my4j4ing@example.test","password":"***"}
+-> 201 {"user":{"id":"f6ea7a7e-b8c3-45c7-99ea-28f2b9d9ffc6","name":"Ana Cruz","email":"n7.my4j4ing@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}

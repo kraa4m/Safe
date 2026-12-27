@@ -1,0 +1,5 @@
+TC-72 Invalid urgency
+2026-12-26T14:43:21.100Z
+
+POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"banana"}
+-> 201 {"feedback":{"id":"389eea61-1724-4c67-8580-8a62faa9ab2a","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Facilities","urgency":"banana","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:21.093Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
