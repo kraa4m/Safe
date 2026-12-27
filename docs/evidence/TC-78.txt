@@ -1,8 +1,8 @@
 TC-78 gsu updates Campus Safety status
-2026-12-26T14:43:21.219Z
+2026-12-27T14:56:56.697Z
 
 POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Campus Safety"}
--> 201 {"feedback":{"id":"2013ee07-7f7c-4690-86c6-9f27d42fab50","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Campus Safety","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:21.210Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+-> 201 {"feedback":{"id":"fbdf4d1c-6d60-4a97-8264-2a48ef2954ff","subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Campus Safety","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-27T14:56:56.683Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
 
-PATCH /api/gsu/feedback/2013ee07-7f7c-4690-86c6-9f27d42fab50/status {"status":"In Progress"}
--> 403 {"error":"Your account cannot manage reports in this category.","message":"Your account cannot manage reports in this category."}
+PATCH /api/gsu/feedback/fbdf4d1c-6d60-4a97-8264-2a48ef2954ff/status {"status":"In Progress"}
+-> 200 {"id":"fbdf4d1c-6d60-4a97-8264-2a48ef2954ff","status":"In Progress"}

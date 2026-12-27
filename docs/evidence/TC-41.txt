@@ -1,5 +1,5 @@
 TC-41 Profile department: maximum + 1
-2026-12-26T14:43:19.694Z
+2026-12-27T14:56:55.116Z
 
-PATCH /api/profile {"name":"Test Student Two","email":"s2.my4j4ing@example.test","department":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
+PATCH /api/profile {"name":"Test Student Two","email":"s2.my5z1uc4@example.test","department":"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa"}
 -> 400 {"error":"Department must be between 1 and 120 characters.","message":"Department must be between 1 and 120 characters."}

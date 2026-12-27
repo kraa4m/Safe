@@ -1,5 +1,5 @@
 TC-73 Faculty category limit
-2026-12-26T14:43:21.104Z
+2026-12-27T14:56:56.593Z
 
 POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Facilities"}
 -> 403 {"error":"Faculty accounts can submit Academic or Administrative feedback only.","message":"Faculty accounts can submit Academic or Administrative feedback only."}

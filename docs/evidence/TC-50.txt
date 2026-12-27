@@ -1,5 +1,5 @@
 TC-50 Staff account name: with ñ
-2026-12-26T14:43:20.000Z
+2026-12-27T14:56:55.476Z
 
-POST /api/admin/stakeholders {"name":"Niño Peña","email":"st5.my4j4ing@example.test","password":"***","role":"mict"}
--> 201 {"user":{"id":"8e1925b3-3f24-4ae0-95ff-1165ad3c316d","name":"Niño Peña","email":"st5.my4j4ing@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}
+POST /api/admin/stakeholders {"name":"Niño Peña","email":"st5.my5z1uc4@example.test","password":"***","role":"mict"}
+-> 201 {"user":{"id":"c680cd8b-ddf4-4c47-b685-e5daf10c49d2","name":"Niño Peña","email":"st5.my5z1uc4@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}

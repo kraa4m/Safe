@@ -1,5 +1,16 @@
 TC-75 Guidance page opens
-2026-12-26T14:43:21.140Z
+2026-12-27T14:56:56.635Z
 
 GET /guidance.html
--> 404 {"error":"File not found."}
+-> 200 <!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <script src="/csrf.js"></script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>S.A.F.E. - Guidance Office</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="guidan

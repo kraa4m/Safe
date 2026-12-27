@@ -1,5 +1,5 @@
 TC-71 Invalid category
-2026-12-26T14:43:21.090Z
+2026-12-27T14:56:56.572Z
 
 POST /api/feedback {"subject":"Broken fan","message":"Fan in Room 201 is broken","category":"Parking"}
 -> 400 {"error":"Please select a valid feedback category.","message":"Please select a valid feedback category."}

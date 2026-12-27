@@ -1,5 +1,5 @@
 TC-52 Staff account name: leading/trailing spaces
-2026-12-26T14:43:20.157Z
+2026-12-27T14:56:55.665Z
 
-POST /api/admin/stakeholders {"name":"  Ana Cruz  ","email":"st7.my4j4ing@example.test","password":"***","role":"mict"}
--> 201 {"user":{"id":"0b9f98e6-3c19-4c8c-b146-54d938f70f4e","name":"Ana Cruz","email":"st7.my4j4ing@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}
+POST /api/admin/stakeholders {"name":"  Ana Cruz  ","email":"st7.my5z1uc4@example.test","password":"***","role":"mict"}
+-> 201 {"user":{"id":"76c074a6-1266-453b-a88d-d55d4db9b14e","name":"Ana Cruz","email":"st7.my5z1uc4@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}

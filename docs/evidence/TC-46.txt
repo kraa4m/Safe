@@ -1,5 +1,5 @@
 TC-46 Staff account name: one character
-2026-12-26T14:43:19.727Z
+2026-12-27T14:56:55.165Z
 
-POST /api/admin/stakeholders {"name":"a","email":"st1.my4j4ing@example.test","password":"***","role":"mict"}
+POST /api/admin/stakeholders {"name":"a","email":"st1.my5z1uc4@example.test","password":"***","role":"mict"}
 -> 400 {"error":"Name must be between 2 and 100 characters.","message":"Name must be between 2 and 100 characters."}

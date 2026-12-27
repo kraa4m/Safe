@@ -1,5 +1,5 @@
 TC-68 Valid log in
-2026-12-26T14:43:20.904Z
+2026-12-27T14:56:56.352Z
 
-POST /api/auth/login {"email":"s1.my4j4ing@example.test","password":"***"}
--> 200 {"user":{"id":"946c671d-d97f-4228-bff1-81945be3f3c9","name":"Test Student One","email":"s1.my4j4ing@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}
+POST /api/auth/login {"email":"s1.my5z1uc4@example.test","password":"***"}
+-> 200 {"user":{"id":"33e22132-2577-4d96-8948-eb8f1247e37b","name":"Test Student One","email":"s1.my5z1uc4@example.test","department":"College of Computer Studies (CCS) - BSIT","role":"user","roleLabel":"Student"}}

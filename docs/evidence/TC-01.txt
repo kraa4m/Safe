@@ -1,5 +1,5 @@
 TC-01 Sign-up name: empty
-2026-12-26T14:43:18.908Z
+2026-12-27T14:56:54.264Z
 
-POST /api/auth/register {"name":"","email":"n0.my4j4ing@example.test","password":"***"}
+POST /api/auth/register {"name":"","email":"n0.my5z1uc4@example.test","password":"***"}
 -> 400 {"error":"Name must be between 2 and 100 characters.","message":"Name must be between 2 and 100 characters."}

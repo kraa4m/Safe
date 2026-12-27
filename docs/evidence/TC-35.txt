@@ -1,5 +1,5 @@
 TC-35 Profile name: with ñ
-2026-12-26T14:43:19.656Z
+2026-12-27T14:56:55.069Z
 
-PATCH /api/profile {"name":"Niño Peña","email":"s2.my4j4ing@example.test","department":"BSIT"}
--> 200 {"user":{"id":"f07f34e2-eaca-450b-b1d4-e5b5cf5e81fe","name":"Niño Peña","email":"s2.my4j4ing@example.test","department":"BSIT","role":"user","roleLabel":"Student"}}
+PATCH /api/profile {"name":"Niño Peña","email":"s2.my5z1uc4@example.test","department":"BSIT"}
+-> 200 {"user":{"id":"1f998f47-d480-4628-8f06-e9093d7e292a","name":"Niño Peña","email":"s2.my5z1uc4@example.test","department":"BSIT","role":"user","roleLabel":"Student"}}

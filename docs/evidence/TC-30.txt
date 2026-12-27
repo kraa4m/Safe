@@ -1,5 +1,5 @@
 TC-30 Profile name: empty
-2026-12-26T14:43:19.624Z
+2026-12-27T14:56:55.027Z
 
-PATCH /api/profile {"name":"","email":"s2.my4j4ing@example.test","department":"BSIT"}
+PATCH /api/profile {"name":"","email":"s2.my5z1uc4@example.test","department":"BSIT"}
 -> 400 {"error":"Name must be between 2 and 100 characters.","message":"Name must be between 2 and 100 characters."}

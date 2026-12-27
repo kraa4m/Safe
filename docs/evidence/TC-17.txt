@@ -1,5 +1,5 @@
 TC-17 Report message: one character
-2026-12-26T14:43:19.526Z
+2026-12-27T14:56:54.899Z
 
 POST /api/feedback {"subject":"Broken fan","message":"a","category":"Facilities"}
--> 201 {"feedback":{"id":"e5d587e1-701b-4ff7-9b3c-7d517eaebef4","subject":"Broken fan","message":"a","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-26T14:43:19.517Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}
+-> 201 {"feedback":{"id":"65b7e35d-f979-4d69-b091-7904089c2266","subject":"Broken fan","message":"a","category":"Facilities","urgency":"Normal","anonymous":false,"confidential":false,"author":"Test Student One","status":"Just Submitted","createdAt":"2026-12-27T14:56:54.892Z","votes":0,"voted":false,"commentCount":0},"message":"Report submitted successfully."}

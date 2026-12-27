@@ -1,6 +1,6 @@
-# Test cases — CSPC S.A.F.E.
+﻿# Test cases — CSPC S.A.F.E.
 
-Run: 2026-12-26T14:43:21.329Z · http://localhost:3000
+Run: 2026-12-27T14:56:56.838Z · http://localhost:3000
 
 Requirement IDs are provisional: replace them with the CI3 ids.
 
@@ -15,7 +15,7 @@ Requirement IDs are provisional: replace them with the CI3 ids.
 | FR-05 | Users vote and comment | Should | TC-23, TC-24, TC-25, TC-26, TC-27, TC-28, TC-29, TC-82 |
 | FR-06 | Users edit their profile | Should | TC-30, TC-31, TC-32, TC-33, TC-34, TC-35, TC-36, TC-37, TC-38, TC-39, TC-40, TC-41, TC-42, TC-43, TC-44 |
 | FR-07 | Admin creates staff accounts | Must | TC-45, TC-46, TC-47, TC-48, TC-49, TC-50, TC-51, TC-52, TC-59, TC-60, TC-61, TC-62 |
-| NFR-01 | Users see only what they are authorised for | Must | TC-83, TC-84, TC-85 |
+| NFR-01 | Users see only what they are authorised for | Must | TC-83, TC-84, TC-85, TC-90 |
 | NFR-02 | Bad requests cause no server error | Should | TC-86 |
 | NFR-03 | Main tasks work by keyboard | Should | TC-87, TC-88 |
 
@@ -31,20 +31,20 @@ Requirement IDs are provisional: replace them with the CI3 ids.
 | TC-06 | Sign-up name: with ñ | Functional | Logged out | Send Sign-up name = "Niño Peña" | Status 201; value saved exactly as typed | FR-01 | — | Status 201; saved length 9, matches input | Pass | docs/evidence/TC-06.txt |
 | TC-07 | Sign-up name: O'Brien | Functional | Logged out | Send Sign-up name = "O'Brien" | Status 201; value saved exactly as typed | FR-01 | — | Status 201; saved length 7, matches input | Pass | docs/evidence/TC-07.txt |
 | TC-08 | Sign-up name: leading/trailing spaces | Functional | Logged out | Send Sign-up name = "  Ana Cruz  " | Status 201; value saved without the outer spaces | FR-01 | — | Status 201; saved length 8, matches input | Pass | docs/evidence/TC-08.txt |
-| TC-09 | Report subject: empty | Negative | Logged in as S1 (student) | Send Report subject = "" | Status 400; nothing saved | FR-02 | — | Status 400: Subject must be between 1 and 100 characters. | Pass | docs/evidence/TC-09.txt |
-| TC-10 | Report subject: one character | Boundary | Logged in as S1 (student) | Send Report subject = "a" | Status 201; value saved exactly as typed | FR-02 | — | Status 201; saved length 1, matches input | Pass | docs/evidence/TC-10.txt |
-| TC-11 | Report subject: maximum | Boundary | Logged in as S1 (student) | Send Report subject = "a" repeated 100 times | Status 201; value saved exactly as typed | FR-02 | — | Status 201; saved length 100, matches input | Pass | docs/evidence/TC-11.txt |
-| TC-12 | Report subject: maximum + 1 | Boundary | Logged in as S1 (student) | Send Report subject = "a" repeated 101 times | Status 400; nothing saved | FR-02 | — | Status 400: Subject must be between 1 and 100 characters. | Pass | docs/evidence/TC-12.txt |
-| TC-13 | Report subject: with ñ | Functional | Logged in as S1 (student) | Send Report subject = "Niño Peña" | Status 201; value saved exactly as typed | FR-02 | — | Status 201; saved length 9, matches input | Pass | docs/evidence/TC-13.txt |
-| TC-14 | Report subject: O'Brien | Functional | Logged in as S1 (student) | Send Report subject = "O'Brien" | Status 201; value saved exactly as typed | FR-02 | — | Status 201; saved length 7, matches input | Pass | docs/evidence/TC-14.txt |
-| TC-15 | Report subject: leading/trailing spaces | Functional | Logged in as S1 (student) | Send Report subject = "  Ana Cruz  " | Status 201; value saved without the outer spaces | FR-02 | — | Status 201; saved length 8, matches input | Pass | docs/evidence/TC-15.txt |
-| TC-16 | Report message: empty | Negative | Logged in as S1 (student) | Send Report message = "" | Status 400; nothing saved | FR-02 | — | Status 400: Message must be between 1 and 800 characters. | Pass | docs/evidence/TC-16.txt |
-| TC-17 | Report message: one character | Boundary | Logged in as S1 (student) | Send Report message = "a" | Status 201; value saved exactly as typed | FR-02 | — | Status 201; saved length 1, matches input | Pass | docs/evidence/TC-17.txt |
-| TC-18 | Report message: maximum | Boundary | Logged in as S1 (student) | Send Report message = "a" repeated 800 times | Status 201; value saved exactly as typed | FR-02 | — | Status 201; saved length 800, matches input | Pass | docs/evidence/TC-18.txt |
-| TC-19 | Report message: maximum + 1 | Boundary | Logged in as S1 (student) | Send Report message = "a" repeated 801 times | Status 400; nothing saved | FR-02 | — | Status 400: Message must be between 1 and 800 characters. | Pass | docs/evidence/TC-19.txt |
-| TC-20 | Report message: with ñ | Functional | Logged in as S1 (student) | Send Report message = "Niño Peña" | Status 201; value saved exactly as typed | FR-02 | — | Status 201; saved length 9, matches input | Pass | docs/evidence/TC-20.txt |
-| TC-21 | Report message: O'Brien | Functional | Logged in as S1 (student) | Send Report message = "O'Brien" | Status 201; value saved exactly as typed | FR-02 | — | Status 201; saved length 7, matches input | Pass | docs/evidence/TC-21.txt |
-| TC-22 | Report message: leading/trailing spaces | Functional | Logged in as S1 (student) | Send Report message = "  Ana Cruz  " | Status 201; value saved without the outer spaces | FR-02 | — | Status 201; saved length 8, matches input | Pass | docs/evidence/TC-22.txt |
+| TC-09 | Report subject: empty | Negative | Logged in as S1 (student) | Send Report subject = "" | Status 400; nothing saved | FR-02 | 1 | Status 400: Subject must be between 1 and 100 characters. | Pass | docs/evidence/TC-09.txt |
+| TC-10 | Report subject: one character | Boundary | Logged in as S1 (student) | Send Report subject = "a" | Status 201; value saved exactly as typed | FR-02 | 1 | Status 201; saved length 1, matches input | Pass | docs/evidence/TC-10.txt |
+| TC-11 | Report subject: maximum | Boundary | Logged in as S1 (student) | Send Report subject = "a" repeated 100 times | Status 201; value saved exactly as typed | FR-02 | 1 | Status 201; saved length 100, matches input | Pass | docs/evidence/TC-11.txt |
+| TC-12 | Report subject: maximum + 1 | Boundary | Logged in as S1 (student) | Send Report subject = "a" repeated 101 times | Status 400; nothing saved | FR-02 | 1 | Status 400: Subject must be between 1 and 100 characters. | Pass | docs/evidence/TC-12.txt |
+| TC-13 | Report subject: with ñ | Functional | Logged in as S1 (student) | Send Report subject = "Niño Peña" | Status 201; value saved exactly as typed | FR-02 | 1 | Status 201; saved length 9, matches input | Pass | docs/evidence/TC-13.txt |
+| TC-14 | Report subject: O'Brien | Functional | Logged in as S1 (student) | Send Report subject = "O'Brien" | Status 201; value saved exactly as typed | FR-02 | 1 | Status 201; saved length 7, matches input | Pass | docs/evidence/TC-14.txt |
+| TC-15 | Report subject: leading/trailing spaces | Functional | Logged in as S1 (student) | Send Report subject = "  Ana Cruz  " | Status 201; value saved without the outer spaces | FR-02 | 1 | Status 201; saved length 8, matches input | Pass | docs/evidence/TC-15.txt |
+| TC-16 | Report message: empty | Negative | Logged in as S1 (student) | Send Report message = "" | Status 400; nothing saved | FR-02 | 1 | Status 400: Message must be between 1 and 800 characters. | Pass | docs/evidence/TC-16.txt |
+| TC-17 | Report message: one character | Boundary | Logged in as S1 (student) | Send Report message = "a" | Status 201; value saved exactly as typed | FR-02 | 1 | Status 201; saved length 1, matches input | Pass | docs/evidence/TC-17.txt |
+| TC-18 | Report message: maximum | Boundary | Logged in as S1 (student) | Send Report message = "a" repeated 800 times | Status 201; value saved exactly as typed | FR-02 | 1 | Status 201; saved length 800, matches input | Pass | docs/evidence/TC-18.txt |
+| TC-19 | Report message: maximum + 1 | Boundary | Logged in as S1 (student) | Send Report message = "a" repeated 801 times | Status 400; nothing saved | FR-02 | 1 | Status 400: Message must be between 1 and 800 characters. | Pass | docs/evidence/TC-19.txt |
+| TC-20 | Report message: with ñ | Functional | Logged in as S1 (student) | Send Report message = "Niño Peña" | Status 201; value saved exactly as typed | FR-02 | 1 | Status 201; saved length 9, matches input | Pass | docs/evidence/TC-20.txt |
+| TC-21 | Report message: O'Brien | Functional | Logged in as S1 (student) | Send Report message = "O'Brien" | Status 201; value saved exactly as typed | FR-02 | 1 | Status 201; saved length 7, matches input | Pass | docs/evidence/TC-21.txt |
+| TC-22 | Report message: leading/trailing spaces | Functional | Logged in as S1 (student) | Send Report message = "  Ana Cruz  " | Status 201; value saved without the outer spaces | FR-02 | 1 | Status 201; saved length 8, matches input | Pass | docs/evidence/TC-22.txt |
 | TC-23 | Comment: empty | Negative | Logged in as S1 (student); a public report exists | Send Comment = "" | Status 400; nothing saved | FR-05 | — | Status 400: Comment must be between 1 and 500 characters. | Pass | docs/evidence/TC-23.txt |
 | TC-24 | Comment: one character | Boundary | Logged in as S1 (student); a public report exists | Send Comment = "a" | Status 201; value saved exactly as typed | FR-05 | — | Status 201; saved length 1, matches input | Pass | docs/evidence/TC-24.txt |
 | TC-25 | Comment: maximum | Boundary | Logged in as S1 (student); a public report exists | Send Comment = "a" repeated 500 times | Status 201; value saved exactly as typed | FR-05 | — | Status 201; saved length 500, matches input | Pass | docs/evidence/TC-25.txt |
@@ -93,14 +93,14 @@ Requirement IDs are provisional: replace them with the CI3 ids.
 | TC-68 | Valid log in | Functional | Account S1 exists | Log in as S1 with the correct password | Status 200; S1 is returned | FR-01 | — | Status 200 | Pass | docs/evidence/TC-68.txt |
 | TC-69 | Wrong password | Negative | Account S1 exists | Log in with password "Wrong1234" | Status 401; message "The email or password is incorrect." | FR-01 | — | Status 401: The email or password is incorrect. | Pass | docs/evidence/TC-69.txt |
 | TC-70 | Duplicate e-mail | Negative | Account S1 exists | Register again with S1's e-mail | Status 409; no second account | FR-01 | — | Status 409: An account with this email already exists. | Pass | docs/evidence/TC-70.txt |
-| TC-71 | Invalid category | Negative | Logged in as S1 (student) | Send category = "Parking" | Status 400; nothing saved | FR-02 | — | Status 400: Please select a valid feedback category. | Pass | docs/evidence/TC-71.txt |
-| TC-72 | Invalid urgency | Negative | Logged in as S1 (student) | Send urgency = "banana" | Status 400; nothing saved | FR-02 | — | Status 201 | Fail → DEF-004 | docs/evidence/TC-72.txt |
+| TC-71 | Invalid category | Negative | Logged in as S1 (student) | Send category = "Parking" | Status 400; nothing saved | FR-02 | 1 | Status 400: Please select a valid feedback category. | Pass | docs/evidence/TC-71.txt |
+| TC-72 | Invalid urgency | Negative | Logged in as S1 (student) | Send urgency = "banana" | Status 400; nothing saved | FR-02 | 1 | Status 201 | Fail → DEF-004 | docs/evidence/TC-72.txt |
 | TC-73 | Faculty category limit | Security | Logged in as Faculty | Submit a Facilities report | Status 403; nothing saved | FR-04 | — | Status 403: Faculty accounts can submit Academic or Administrative feedback only. | Pass | docs/evidence/TC-73.txt |
-| TC-74 | Anonymity kept when author comments | Security | S1 has an anonymous report; logged in as S2 | 1. S1 comments "follow up" 2. S2 opens the comments | Status 200; S1's name is not shown | FR-03 | — | Status 200; author shown as "Test Student One" | Fail → DEF-001 | docs/evidence/TC-74.txt |
-| TC-75 | Guidance page opens | Functional | Logged in as Guidance | Open /guidance.html (the page the log-in sends Guidance to) | Status 200 | FR-04 | — | Status 404: File not found. | Fail → DEF-002 | docs/evidence/TC-75.txt |
+| TC-74 | Anonymity kept when author comments | Security | S1 has an anonymous report; logged in as S2 | 1. S1 comments "follow up" 2. S2 opens the comments | Status 200; S1's name is not shown | FR-03 | — | Status 200; author shown as "Anonymous Student" | Pass (retest) | docs/evidence/TC-74.txt |
+| TC-75 | Guidance page opens | Functional | Logged in as Guidance | Open /guidance.html (the page the log-in sends Guidance to) | Status 200 | FR-04 | — | Status 200 | Pass (retest) | docs/evidence/TC-75.txt |
 | TC-76 | gsu updates Facilities status | Functional | Logged in as gsu; a Facilities report exists | Set the status to "In Progress" | Status 200; status saved | FR-04 | — | Status 200 | Pass | docs/evidence/TC-76.txt |
-| TC-77 | gsu updates Cafeteria & Dining status | Functional | Logged in as gsu; a Cafeteria & Dining report exists | Set the status to "In Progress" | Status 200; status saved | FR-04 | — | Status 403: Your account cannot manage reports in this category. | Fail → DEF-003 | docs/evidence/TC-77.txt |
-| TC-78 | gsu updates Campus Safety status | Functional | Logged in as gsu; a Campus Safety report exists | Set the status to "In Progress" | Status 200; status saved | FR-04 | — | Status 403: Your account cannot manage reports in this category. | Fail → DEF-003 | docs/evidence/TC-78.txt |
+| TC-77 | gsu updates Cafeteria & Dining status | Functional | Logged in as gsu; a Cafeteria & Dining report exists | Set the status to "In Progress" | Status 200; status saved | FR-04 | — | Status 200 | Pass (retest) | docs/evidence/TC-77.txt |
+| TC-78 | gsu updates Campus Safety status | Functional | Logged in as gsu; a Campus Safety report exists | Set the status to "In Progress" | Status 200; status saved | FR-04 | — | Status 200 | Pass (retest) | docs/evidence/TC-78.txt |
 | TC-79 | mict updates Technical Support status | Functional | Logged in as mict; a Technical Support report exists | Set the status to "In Progress" | Status 200; status saved | FR-04 | — | Status 200 | Pass | docs/evidence/TC-79.txt |
 | TC-80 | guidance updates Guidance & Personal status | Functional | Logged in as guidance; a Guidance & Personal report exists | Set the status to "In Progress" | Status 200; status saved | FR-04 | — | Status 200 | Pass | docs/evidence/TC-80.txt |
 | TC-81 | admin updates Academic status | Functional | Logged in as admin; a Academic report exists | Set the status to "In Progress" | Status 200; status saved | FR-04 | — | Status 200 | Pass | docs/evidence/TC-81.txt |
@@ -109,8 +109,9 @@ Requirement IDs are provisional: replace them with the CI3 ids.
 | TC-84 | Admin cannot read a confidential report | Security | S1 has a Guidance & Personal report; logged in as Admin | Open its comments by id | Status 404 | NFR-01 | — | Status 404: Feedback not found. | Pass | docs/evidence/TC-84.txt |
 | TC-85 | Student cannot use the admin list | Security | Logged in as S1 (student) | Open /api/admin/feedback | Status 403 | NFR-01 | — | Status 403: Administrator access is required. | Pass | docs/evidence/TC-85.txt |
 | TC-86 | Malformed session cookie | Negative | Logged out | Send cookie safe_session=% to /api/auth/me | Status 200 with user null | NFR-02 | — | Status 500: An unexpected server error occurred. | Fail → DEF-005 | docs/evidence/TC-86.txt |
-| TC-87 | Submit a report without a mouse | Accessibility | Logged in as S1 (student) | Using only Tab, Shift+Tab, Space and Enter, submit a Facilities report | Report is submitted and focus is visible on every control | NFR-03 | — |  | Not run | docs/evidence/TC-87.png |
-| TC-88 | Log in without a mouse | Accessibility | Account S1 exists | Using only the keyboard, log in from /onboarding.html | Portal opens and focus is visible on every control | NFR-03 | — |  | Not run | docs/evidence/TC-88.png |
-| TC-89 | Typed values kept after rejection | Negative | Logged out | Sign up with name "Test User", an e-mail already registered, password "Password123" | Error is shown and all typed values remain | FR-01 | — |  | Not run | docs/evidence/TC-89.png |
+| TC-90 | Missing CSRF token | Security | Logged in as S1 (student) | Send a report without the X-CSRF-Token header | Status 403; nothing saved | NFR-01 | 3 | Status 403 | Pass | docs/evidence/TC-90.txt |
+| TC-87 | Submit a report without a mouse | Accessibility | Logged in as S1 (student) | Using only Tab, Shift+Tab, Space and Enter, submit a Facilities report | Report is submitted and focus is visible on every control | NFR-03 | — | Report submitted by keyboard only; focus visible | Pass | docs/evidence/TC-87.png |
+| TC-88 | Log in without a mouse | Accessibility | Account S1 exists | Using only the keyboard, log in from /onboarding.html | Portal opens and focus is visible on every control | NFR-03 | — | Logged in by keyboard only; focus visible | Pass | docs/evidence/TC-88.png |
+| TC-89 | Typed values kept after rejection | Negative | Logged out | Sign up with name "Test User", an e-mail already registered, password "Password123" | Error is shown and all typed values remain | FR-01 | — | Error says the account already exists; typed values remain | Pass | docs/evidence/TC-89.png |
 
 Peer check (step 6): case ___ run cold by ___ on ___.

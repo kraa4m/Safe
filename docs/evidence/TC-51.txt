@@ -1,5 +1,5 @@
 TC-51 Staff account name: O'Brien
-2026-12-26T14:43:20.080Z
+2026-12-27T14:56:55.559Z
 
-POST /api/admin/stakeholders {"name":"O'Brien","email":"st6.my4j4ing@example.test","password":"***","role":"mict"}
--> 201 {"user":{"id":"f63249dd-c465-4f0f-bb6b-370ba06a9e5f","name":"O'Brien","email":"st6.my4j4ing@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}
+POST /api/admin/stakeholders {"name":"O'Brien","email":"st6.my5z1uc4@example.test","password":"***","role":"mict"}
+-> 201 {"user":{"id":"9fc90ee1-513b-491a-b840-127d40533024","name":"O'Brien","email":"st6.my5z1uc4@example.test","department":"MICT & ICTU","role":"mict","roleLabel":"MICT & ICTU"}}
