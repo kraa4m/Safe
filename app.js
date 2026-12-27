@@ -27,6 +27,8 @@ const ADMIN_EMAIL = process.env.ADMIN_EMAIL ? process.env.ADMIN_EMAIL.trim().toL
 const ADMIN_PASSWORD = process.env.ADMIN_PASSWORD || '';
 const GSU_EMAIL = process.env.GSU_EMAIL ? process.env.GSU_EMAIL.trim().toLowerCase() : '';
 const GSU_PASSWORD = process.env.GSU_PASSWORD || '';
+// Managed databases often require TLS (DB_SSL=true).
+const DB_SSL_OPTION = process.env.DB_SSL === 'true' ? { ssl: {} } : {};
 const SESSION_MAX_AGE = 7 * 24 * 60 * 60;
 
 if (!/^[a-zA-Z0-9_]{1,64}$/.test(DB_NAME)) {
@@ -273,7 +275,8 @@ async function initializeDatabase() {
         host: DB_HOST,
         port: DB_PORT,
         user: DB_USER,
-        password: DB_PASSWORD
+        password: DB_PASSWORD,
+        ...DB_SSL_OPTION
     });
     try {
         await connection.query(
@@ -289,6 +292,7 @@ async function initializeDatabase() {
         port: DB_PORT,
         user: DB_USER,
         password: DB_PASSWORD,
+        ...DB_SSL_OPTION,
         database: DB_NAME,
         waitForConnections: true,
         connectionLimit: 10,

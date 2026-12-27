@@ -1,0 +1,24 @@
+PRE-DEPLOYMENT AUDIT - 2026-12-28 - run by Claude on Linux, node v22.24.0
+
+1. Git history secret scan: FAIL
+data/store.json (account data) and old passwords remain in history. Values are not copied here.
+Action needed: change the passwords, then the repository owner cleans the history.
+
+2. npm audit --audit-level=high
+found 0 vulnerabilities
+
+3. npm ci --omit=dev && npm start
+
+added 77 packages, and audited 78 packages in 666ms
+
+32 packages are looking for funding
+  run `npm fund` for details
+
+found 0 vulnerabilities
+
+> cspc-safe@1.0.0 start
+> node server.js
+
+◇ injected env (0) from .env
+CSPC S.A.F.E. server listening on http://localhost:3300
+Connected to MySQL database "cspc_safe_audit" at 127.0.0.1:3306
