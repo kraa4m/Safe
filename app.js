@@ -13,6 +13,7 @@ const express = require('express');
 const ejs = require('ejs');
 const mysql = require('mysql2/promise');
 const { validateFeedback } = require('./lib/validation');
+const { csrfProtection } = require('./lib/csrf');
 
 const scrypt = promisify(scryptCallback);
 const ROOT = __dirname;
@@ -818,6 +819,12 @@ app.engine('html', ejs.renderFile);
 app.set('view engine', 'html');
 app.set('views', ROOT);
 
+app.use(csrfProtection);
+
+app.get('/api/csrf-token', (request, response) => {
+    response.set('Cache-Control', 'no-store').json({ csrfToken: request.csrfToken });
+});
+
 app.use('/api', async (request, response) => {
     const url = new URL(request.originalUrl, `http://${request.headers.host || 'localhost'}`);
     try {
@@ -884,6 +891,7 @@ const staticFiles = [
     '/onboarding.css',
     '/stakeholder.css',
     '/faculty.css',
+    '/csrf.js',
     '/script.js',
     '/admin.js',
     '/gsu.js',

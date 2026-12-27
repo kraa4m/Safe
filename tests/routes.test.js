@@ -32,6 +32,14 @@ describe('submitting feedback as student 1', () => {
         expect(res.body.feedback.status).toBe('Just Submitted');
     });
 
+    it('refuses a POST without a CSRF token', async () => {
+        const res = await s1.post('/api/feedback')
+            .set('X-CSRF-Token', '')
+            .send({ subject: 'Broken fan', message: 'Not working', category: 'Facilities' });
+        expect(res.status).toBe(403);
+        expect(res.body.error).toBe('Invalid or missing CSRF token.');
+    });
+
     it('rejects an empty subject with 400', async () => {
         const res = await s1.post('/api/feedback')
             .send({ subject: '', message: 'Not working', category: 'Facilities' });
