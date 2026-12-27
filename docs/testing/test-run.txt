@@ -1,14 +1,15 @@
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/Admin/Safe[39m
 
- [32m✓[39m tests/routes.test.js[2m > [22mpublic and anonymous access[2m > [22mGET /health reports ok[32m 37[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22mpublic and anonymous access[2m > [22mGET /health reports ok[32m 42[2mms[22m[39m
  [32m✓[39m tests/routes.test.js[2m > [22mpublic and anonymous access[2m > [22mredirects an anonymous user away from the dashboard[32m 9[2mms[22m[39m
- [32m✓[39m tests/routes.test.js[2m > [22msubmitting feedback as student 1[2m > [22mcreates a report from a valid POST[32m 48[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22msubmitting feedback as student 1[2m > [22mcreates a report from a valid POST[32m 58[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22msubmitting feedback as student 1[2m > [22mrefuses a POST without a CSRF token[32m 5[2mms[22m[39m
  [32m✓[39m tests/routes.test.js[2m > [22msubmitting feedback as student 1[2m > [22mrejects an empty subject with 400[32m 6[2mms[22m[39m
- [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mstudent 2 cannot read the private report of student 1[32m 238[2mms[22m[39m
- [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mstudent 1 can read their own private report[32m 103[2mms[22m[39m
- [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mrefuses a student the admin reports with 403[32m 101[2mms[22m[39m
- [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mlets an admin open the admin reports[32m 100[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mstudent 2 cannot read the private report of student 1[32m 175[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mstudent 1 can read their own private report[32m 98[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mrefuses a student the admin reports with 403[33m 405[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mlets an admin open the admin reports[33m 304[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22maccepts a valid report[32m 3[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mmessage of 0 characters -> valid: false[32m 0[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mmessage of 1 characters -> valid: true[32m 0[2mms[22m[39m
@@ -23,36 +24,37 @@
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mhandles a missing body without throwing[32m 0[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
-[2m      Tests [22m [1m[32m20 passed[39m[22m[90m (20)[39m
-[2m   Start at [22m 13:30:21
-[2m   Duration [22m 5.09s[2m (tests 68%, import 28%, worker 2%, transform 1%)[22m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 19:42:38
+[2m   Duration [22m 7.26s[2m (tests 66%, import 32%, worker 2%)[22m
 
 
 [1m[30m[46m RUN [49m[39m[22m [36mv5.1.2 [39m[90mC:/Users/Admin/Safe[39m
 
- [32m✓[39m tests/routes.test.js[2m > [22mpublic and anonymous access[2m > [22mGET /health reports ok[32m 39[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22mpublic and anonymous access[2m > [22mGET /health reports ok[32m 34[2mms[22m[39m
  [32m✓[39m tests/routes.test.js[2m > [22mpublic and anonymous access[2m > [22mredirects an anonymous user away from the dashboard[32m 8[2mms[22m[39m
- [32m✓[39m tests/routes.test.js[2m > [22msubmitting feedback as student 1[2m > [22mcreates a report from a valid POST[32m 49[2mms[22m[39m
- [32m✓[39m tests/routes.test.js[2m > [22msubmitting feedback as student 1[2m > [22mrejects an empty subject with 400[32m 7[2mms[22m[39m
- [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mstudent 2 cannot read the private report of student 1[32m 153[2mms[22m[39m
- [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mstudent 1 can read their own private report[32m 81[2mms[22m[39m
- [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mrefuses a student the admin reports with 403[32m 91[2mms[22m[39m
- [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mlets an admin open the admin reports[32m 92[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22msubmitting feedback as student 1[2m > [22mcreates a report from a valid POST[32m 41[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22msubmitting feedback as student 1[2m > [22mrefuses a POST without a CSRF token[32m 4[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22msubmitting feedback as student 1[2m > [22mrejects an empty subject with 400[32m 5[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mstudent 2 cannot read the private report of student 1[32m 154[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mstudent 1 can read their own private report[32m 89[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mrefuses a student the admin reports with 403[32m 99[2mms[22m[39m
+ [32m✓[39m tests/routes.test.js[2m > [22mownership and roles[2m > [22mlets an admin open the admin reports[32m 94[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22maccepts a valid report[32m 3[2mms[22m[39m
- [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mmessage of 0 characters -> valid: false[32m 1[2mms[22m[39m
+ [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mmessage of 0 characters -> valid: false[32m 0[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mmessage of 1 characters -> valid: true[32m 0[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mmessage of 800 characters -> valid: true[32m 0[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mmessage of 801 characters -> valid: false[32m 0[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22msubject of 100 characters -> valid: true[32m 0[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22msubject of 101 characters -> valid: false[32m 0[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mrejects a subject of only spaces[32m 0[2mms[22m[39m
- [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mrejects an unknown category[32m 2[2mms[22m[39m
- [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mtrims surrounding spaces[32m 1[2mms[22m[39m
+ [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mrejects an unknown category[32m 1[2mms[22m[39m
+ [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mtrims surrounding spaces[32m 0[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22maccepts ñ and apostrophes[32m 0[2mms[22m[39m
  [32m✓[39m tests/validation.test.js[2m > [22mvalidateFeedback[2m > [22mhandles a missing body without throwing[32m 0[2mms[22m[39m
 
 [2m Test Files [22m [1m[32m2 passed[39m[22m[90m (2)[39m
-[2m      Tests [22m [1m[32m20 passed[39m[22m[90m (20)[39m
-[2m   Start at [22m 13:30:37
-[2m   Duration [22m 7.00s[2m (tests 62%, import 35%, worker 2%, transform 1%)[22m
+[2m      Tests [22m [1m[32m21 passed[39m[22m[90m (21)[39m
+[2m   Start at [22m 19:42:56
+[2m   Duration [22m 7.33s[2m (tests 59%, import 38%, worker 2%, transform 1%)[22m
 
