@@ -2,8 +2,9 @@
 
 | ID | Title | Severity | Priority | Status | Assigned |
 |---|---|---|---|---|---|
+| DEF-006 | Script injected through urgency runs on Admin and GSU pages | Critical | P1 | Fixed (Lab 1.4 pull request) | C. Leron |
 | DEF-005 | Malformed session cookie causes a server error | Minor | P3 | Deferred (P3: no data exposure, main tasks unaffected) | |
-| DEF-004 | Server accepts any urgency value | Minor | P3 | Deferred (P3: no data exposure, main tasks unaffected) | |
+| DEF-004 | Server accepts any urgency value | Minor | P3 | Fixed with DEF-006 | C. Leron |
 | DEF-003 | GSU cannot update Cafeteria or Campus Safety reports | Major | P1 | Fixed (b1075e7) | C. Leron |
 | DEF-002 | Guidance log-in leads to a missing page | Major | P1 | Fixed (1df96c0) | C. Leron |
 | DEF-001 | Anonymous author's name appears on their comments | Critical | P1 | Fixed (cb516be) | C. Leron |
@@ -39,8 +40,8 @@
 - **Traces to:** FR-02, TC-72
 - **Evidence:** docs/evidence/TC-72.txt
 - **Assigned:** 
-- **Status:** Deferred (P3: no data exposure, main tasks unaffected)
-- **Retest:** 
+- **Status:** Fixed with DEF-006 (first deferred as P3; see DEF-006)
+- **Retest:** 2026-12-28, Pass (TC-72), run by Claude (AI)
 
 ## DEF-003: GSU cannot update Cafeteria or Campus Safety reports
 
@@ -92,3 +93,19 @@
 - **Assigned:** Clariz Leron
 - **Status:** Fixed (cb516be)
 - **Retest:** 2026-12-27, Pass, Clariz Leron
+
+## DEF-006: Script injected through urgency runs on Admin and GSU pages
+
+- **Found by / date:** Claude (AI), 2026-12-28, pre-critique security check
+- **Build:** commit 3da84a8, local test server
+- **Environment:** Linux, Playwright Chromium, Node.js 22
+- **Steps to reproduce:** 1. As a student, POST /api/feedback with category Academic or Facilities and urgency = `<h1 onclick=alert()>` 2. Log in as Admin or GSU 3. Click the large text in the report card
+- **Actual:** The script runs in the staff member's session (stored XSS)
+- **Expected:** The value is rejected, and stored text is shown as text
+- **Severity:** Critical
+- **Priority:** P1
+- **Cause:** The server accepted any urgency, and admin.js and gsu.js did not escape it
+- **Fix:** Server accepts only Normal, High or Critical; both pages escape the value
+- **Assigned:** Clariz Leron
+- **Status:** Fixed (Lab 1.4 pull request)
+- **Retest:** 2026-12-28, Pass, run by Claude (AI): npm test 25 passed; browser check, no script ran
