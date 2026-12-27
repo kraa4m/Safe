@@ -853,6 +853,7 @@ const pageRoutes = {
     '/gsu.html': { template: 'gsu.html', roles: ['gsu', 'admin'] },
     '/stakeholder.html': { template: 'stakeholder.html', roles: ['mict', 'guidance'] },
     '/faculty.html': { template: 'faculty.html', roles: ['faculty'] },
+    '/guidance.html': { template: 'guidance.html', roles: ['guidance'] },
     '/onboarding.html': { template: 'onboarding.html' }
 };
 
@@ -861,7 +862,7 @@ const rolePages = {
     gsu: '/gsu.html',
     faculty: '/faculty.html',
     mict: '/stakeholder.html',
-    guidance: '/stakeholder.html',
+    guidance: '/guidance.html',
     user: '/index.html'
 };
 
@@ -891,6 +892,8 @@ const staticFiles = [
     '/onboarding.css',
     '/stakeholder.css',
     '/faculty.css',
+    '/guidance.css',
+    '/guidance.js',
     '/csrf.js',
     '/script.js',
     '/admin.js',
