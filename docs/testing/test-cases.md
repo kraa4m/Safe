@@ -2,7 +2,7 @@
 
 Run: 2026-12-27T14:56:56.838Z · http://localhost:3000
 
-Requirement IDs are provisional: replace them with the CI3 ids.
+Requirement IDs are from docs/requirements.md.
 
 ## Traceability
 
