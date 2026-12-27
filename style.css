@@ -2390,3 +2390,11 @@ input:checked + .slider:before { transform: translateX(20px); }
         height: 34px;
     }
 }
+
+/* Accessibility fixes (A11Y-01, A11Y-02) */
+.searchInput:focus-visible, #searchInput:focus-visible, #saveDraftBtn:focus-visible, #submitBtn:focus-visible {
+    outline: 3px solid #1e40af !important;
+    outline-offset: 2px;
+}
+#dashCharCounter, .feedback-form-card .stakeholder-privacy-note { color: var(--text-secondary); }
+#submitBtn { background-color: #00796b; }
