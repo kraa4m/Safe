@@ -60,9 +60,11 @@ Copy `.env.test.example` to `.env.test`, then run `npm test`. This **erases** th
 Host: not yet chosen. Build command: `npm ci --omit=dev`. Start command: `npm start`. Schema changes are applied by the app at startup. Log reading and rollback steps depend on the host and will be added after it is chosen.
 
 ## Known issues
-- DEF-004: the server accepts any urgency value.
-- DEF-005: a damaged session cookie causes a 500 error.
-- Reloading or leaving a dashboard logs the user out.
+- DEF-005: a damaged session cookie causes a 500 error. Not fixed: it is low priority and exposes no data.
+- Reloading or leaving a dashboard logs the user out. Not changed: the page does this on purpose.
+- There is no limit on repeated wrong log-in attempts. Not fixed: only Critical and P1 items are changed during the freeze.
+- Staff pages and pop-up forms have not had an accessibility test.
+- The system is not deployed yet, and no backup restore has been tested.
 - Old passwords remain in the Git history and must be changed.
 
 ## AI-use disclosure

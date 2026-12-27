@@ -1,0 +1,14 @@
+RETEST - 2026-12-28 - run by Claude (AI) on Linux, local test server
+Code: main at 3da84a8 plus the DEF-006 fix
+
+npm test
+ ✓ tests/routes.test.js (9 tests) 462ms
+ ✓ tests/validation.test.js (16 tests) 8ms
+ Test Files  2 passed (2)
+      Tests  25 passed (25)
+
+npm audit: found 0 vulnerabilities
+
+Scripted test cases (docs/testing/run-tests.mjs)
+87 automated cases: 86 pass, 1 fail (TC-86, DEF-005, P3). The 3 manual cases were not rerun.
+DEF-001 TC-74, DEF-002 TC-75, DEF-003 TC-77 and TC-78: pass

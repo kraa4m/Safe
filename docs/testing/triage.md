@@ -50,3 +50,7 @@
 
 - DEF-004: the server accepts any urgency value.
 - DEF-005: a malformed session cookie returns a 500 error.
+
+## Update, 2026-12-28
+
+DEF-004 was deferred because it seemed harmless. A later security check showed that the accepted value could carry script into the Admin and GSU pages (DEF-006, Critical, P1). Both are now fixed. DEF-005 stays deferred (P3).

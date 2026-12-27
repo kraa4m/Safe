@@ -126,7 +126,7 @@ document.addEventListener('DOMContentLoaded', () => {
                     <h3 class="item-title">${escapeHtml(item.subject)}</h3>
                     <p class="item-description">${escapeHtml(item.message)}</p>
                     <div class="admin-report-author">
-                        Urgency: <strong>${item.urgency}</strong> • Votes: <strong>${item.votes}</strong>
+                        Urgency: <strong>${escapeHtml(item.urgency)}</strong> • Votes: <strong>${item.votes}</strong>
                     </div>
                 </div>
     

@@ -28,6 +28,15 @@ describe('validateFeedback', () => {
             .toContain('Please select a valid feedback category.');
     });
 
+    it('rejects an urgency that is not a preset', () => {
+        expect(validateFeedback({ ...good, urgency: '<h1 onclick=alert()>' }).errors)
+            .toContain('Please select a valid urgency level.');
+    });
+
+    it.each(['Normal', 'High', 'Critical'])('accepts urgency %s', (urgency) => {
+        expect(validateFeedback({ ...good, urgency }).valid).toBe(true);
+    });
+
     it('trims surrounding spaces', () => {
         expect(validateFeedback({ ...good, subject: '  Broken fan  ' }).value.subject).toBe('Broken fan');
     });
