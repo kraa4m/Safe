@@ -647,50 +647,6 @@ async function handleApi(request, response, url) {
         return sendJson(response, 201, { feedback: createdItem, message: 'Report submitted successfully.' });
     }
 
-    if (request.method === 'GET' && pathname === '/api/notifications') {
-        const user = await requireUser(request);
-        const [[countRows], [items]] = await Promise.all([
-            pool.execute('SELECT COUNT(*) AS count FROM notifications WHERE user_id = ? AND is_read = FALSE', [user.id]),
-            pool.execute(
-                `SELECT id, feedback_id AS feedbackId, type, detail, is_read AS isRead, created_at AS createdAt
-                 FROM notifications WHERE user_id = ? ORDER BY created_at DESC LIMIT 20`,
-                [user.id]
-            )
-        ]);
-        return sendJson(response, 200, {
-            notifications: items.map(item => ({
-                ...item,
-                isRead: Boolean(item.isRead),
-                createdAt: new Date(item.createdAt).toISOString()
-            })),
-            unreadCount: Number(countRows[0].count)
-        });
-    }
-
-    if (request.method === 'PATCH' && pathname === '/api/notifications/read') {
-        const user = await requireUser(request);
-        await pool.execute(
-            'UPDATE notifications SET is_read = TRUE WHERE user_id = ? AND is_read = FALSE',
-            [user.id]
-        );
-        return sendJson(response, 200, { success: true });
-    }
-
-    const notificationReadMatch = pathname.match(/^\/api\/notifications\/([0-9a-f-]+)\/read$/i);
-    if (request.method === 'PATCH' && notificationReadMatch) {
-        const user = await requireUser(request);
-        const [items] = await pool.execute(
-            'SELECT id FROM notifications WHERE id = ? AND user_id = ?',
-            [notificationReadMatch[1], user.id]
-        );
-        if (!items.length) throw fail(404, 'Notification not found.');
-        await pool.execute(
-            'UPDATE notifications SET is_read = TRUE WHERE id = ? AND user_id = ?',
-            [notificationReadMatch[1], user.id]
-        );
-        return sendJson(response, 200, { success: true });
-    }
-
     if (request.method === 'GET' && pathname === '/api/admin/feedback') {
         const user = await requireAdmin(request);
         const [items] = await pool.execute(
@@ -722,7 +678,7 @@ async function handleApi(request, response, url) {
         }
 
         const [items] = await pool.execute(
-            'SELECT user_id, subject, category, status, is_confidential FROM feedback WHERE id = ?',
+            'SELECT category, is_confidential FROM feedback WHERE id = ?',
             [statusMatch[1]]
         );
         if (!items.length) throw fail(404, 'Feedback not found.');
@@ -749,14 +705,6 @@ async function handleApi(request, response, url) {
             'UPDATE feedback SET status = ? WHERE id = ?',
             [status, statusMatch[1]]
         );
-        if (item.status !== status) {
-            await pool.execute(
-                `INSERT INTO notifications (id, user_id, feedback_id, type, detail, created_at)
-                 VALUES (?, ?, ?, 'status', ?, ?)`,
-                [randomUUID(), item.user_id, statusMatch[1],
-                    `Status updated to ${status}: ${item.subject}`, new Date()]
-            );
-        }
         return sendJson(response, 200, { id: statusMatch[1], status });
     }
 
@@ -837,7 +785,7 @@ async function handleApi(request, response, url) {
     if (commentsMatch && request.method === 'POST') {
         const user = await requireUser(request);
         const [items] = await pool.execute(
-            'SELECT id, user_id, anonymous, subject, is_confidential FROM feedback WHERE id = ?',
+            'SELECT id, user_id, anonymous, is_confidential FROM feedback WHERE id = ?',
             [commentsMatch[1]]
         );
         if (!items.length) throw fail(404, 'Feedback not found.');
@@ -860,14 +808,6 @@ async function handleApi(request, response, url) {
             [comment.id, commentsMatch[1], user.id, comment.authorName, comment.message,
                 ['admin', 'gsu', 'mict', 'guidance'].includes(user.role), comment.createdAt]
         );
-        if (items[0].user_id !== user.id) {
-            await pool.execute(
-                `INSERT INTO notifications (id, user_id, feedback_id, type, detail, created_at)
-                 VALUES (?, ?, ?, 'comment', ?, ?)`,
-                [randomUUID(), items[0].user_id, commentsMatch[1],
-                    `New comment on your feedback: ${items[0].subject}`, comment.createdAt]
-            );
-        }
         return sendJson(response, 201, {
             comment: {
                 ...comment,
