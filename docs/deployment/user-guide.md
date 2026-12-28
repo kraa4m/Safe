@@ -73,6 +73,20 @@ suggestion discussion.
 Private Guidance & Personal submissions are not part of the public suggestions
 feed.
 
+## Search feedback and use notifications
+
+**Purpose:** Find a submission or follow activity on your feedback.
+
+1. Use the search field in the student portal to search by a submission's
+   subject or category.
+2. Select the bell icon to review comments and status updates for your
+   feedback.
+3. Select a notification to open its related suggestion or discussion. Use
+   **Mark all as read** to clear all unread notifications.
+
+**Expected result:** The search results match the entered subject or category,
+and notification read state is retained when you reload the portal.
+
 ## Submit feedback as faculty
 
 **Purpose:** Submit an academic or administrative process concern and follow

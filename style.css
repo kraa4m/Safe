@@ -912,6 +912,20 @@ svg {
     border-radius: 8px;
     background-color: var(--bg-card-subtle);
     font-size: 0.8rem;
+    width: 100%;
+    border: 0;
+    color: inherit;
+    text-align: left;
+    cursor: pointer;
+}
+
+.notif-item.unread {
+    background-color: var(--bg-card);
+    box-shadow: inset 3px 0 var(--teal-primary);
+}
+
+.notif-item:disabled {
+    cursor: wait;
 }
 
 .notif-icon-wrap {
@@ -925,6 +939,7 @@ svg {
     flex-shrink: 0;
 }
 
+.notif-content { display: block; }
 .notif-content p { color: var(--text-primary); margin-bottom: 2px; }
 .notif-time { font-size: 0.7rem; color: var(--text-muted); }
 
