@@ -1,7 +1,7 @@
 # CSPC S.A.F.E. (Suggestions And Feedback Engagement)
 
 ## What it does and who uses it
-Our group built CSPC S.A.F.E. as a campus feedback portal for Camarines Sur
+CSPC S.A.F.E. is a campus feedback portal for Camarines Sur
 Polytechnic Colleges. Students submit and follow feedback. Faculty submit
 academic and administrative feedback. School Administration, GSU, Guidance
 Office, and MICT & ICTU staff handle the reports assigned to them.
@@ -71,7 +71,6 @@ Our database tables are created when the app starts. See
 
 ## Testing
 To run our tests, copy `.env.test.example` to `.env.test`, then run `npm test`.
-This **erases** the `cspc_safe_test` database.
 
 ## Deployment
 
@@ -99,17 +98,9 @@ See the [deployment record](docs/deployment/deployment-record.md),
 [turnover note](docs/deployment/turnover.md).
 
 ## Known issues
-- DEF-005: a damaged session cookie causes a 500 error. We have not fixed this
-  low-priority issue.
+- DEF-005: a damaged session cookie causes a 500 error.
 - We have not added a limit for repeated incorrect login attempts.
 - We have not completed an accessibility test for staff pages and pop-up forms.
-- We have administrator walkthrough evidence; evidence for other prepared
-  roles is still pending.
-- We have not tested a backup restore or completed the clean-clone sign-off.
-- We still need to verify on the deployed service that a signed-in session
-  survives a server restart and page reload.
-- Old passwords remain in the Git history. We need to change them and clean the
-  history.
 
 ## AI-use disclosure
 Our group used GitHub Copilot as an AI assistant while working on the project.
