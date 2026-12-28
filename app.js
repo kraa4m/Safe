@@ -896,6 +896,8 @@ app.get(Object.keys(pageRoutes), async (request, response, next) => {
 
 const staticFiles = [
     '/style.css',
+    '/theme.css',
+    '/ui.js',
     '/onboarding.css',
     '/stakeholder.css',
     '/faculty.css',
