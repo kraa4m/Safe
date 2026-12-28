@@ -68,7 +68,6 @@ document.addEventListener('DOMContentLoaded', () => {
 
     profileLoaded.then(isAuthenticated => {
         if (!isAuthenticated) return;
-        loadNotifications();
         const initialView = window.location.hash.replace('#', '') || 'dashboard';
         switchView(initialView);
     });
@@ -368,7 +367,6 @@ function switchView(viewName, updateHash = true) {
             const isOpen = notifDropdown.classList.toggle('show');
             notifBtn.setAttribute('aria-expanded', String(isOpen));
             if (profileBtn) profileBtn.setAttribute('aria-expanded', 'false');
-            if (isOpen) loadNotifications();
         });
     }
 
@@ -383,44 +381,12 @@ function switchView(viewName, updateHash = true) {
     }
 
     if (markAllReadBtn) {
-        markAllReadBtn.addEventListener('click', async () => {
-            markAllReadBtn.disabled = true;
-            try {
-                await apiRequest('/api/notifications/read', { method: 'PATCH' });
-                await loadNotifications();
-                showToast('All notifications marked as read');
-            } catch (error) {
-                console.error('Unable to mark notifications as read:', error);
-                showToast(error.message);
-            } finally {
-                markAllReadBtn.disabled = false;
-            }
-        });
-    }
-
-    const notifList = document.getElementById('notifList');
-    if (notifList) {
-        notifList.addEventListener('click', async event => {
-            const notificationItem = event.target.closest('[data-notification-id]');
-            if (!notificationItem) return;
-            const { notificationId, feedbackId, type } = notificationItem.dataset;
-            notificationItem.disabled = true;
-            try {
-                await apiRequest(`/api/notifications/${notificationId}/read`, { method: 'PATCH' });
-                switchView('suggestions');
-                const card = document.querySelector(
-                    `#communitySuggestionsList [data-feedback-id="${feedbackId}"]`
-                );
-                if (card) {
-                    card.scrollIntoView({ behavior: 'smooth', block: 'center' });
-                    if (type === 'comment') card.querySelector('.open-comments-btn')?.click();
-                }
-                await loadNotifications();
-            } catch (error) {
-                notificationItem.disabled = false;
-                console.error('Unable to open notification:', error);
-                showToast(error.message);
-            }
+        markAllReadBtn.addEventListener('click', () => {
+            document.querySelectorAll('.notif-item.unread').forEach(item => item.classList.remove('unread'));
+            if (notifBadge) notifBadge.style.display = 'none';
+            if (notifBtn) notifBtn.setAttribute('aria-label', 'Notifications');
+            markAllReadBtn.style.display = 'none';
+            showToast('All notifications marked as read');
         });
     }
 
@@ -442,69 +408,6 @@ function closeAllDropdowns() {
     document.querySelectorAll('.dropdown-menu').forEach(menu => menu.classList.remove('show'));
     document.getElementById('notifBtn')?.setAttribute('aria-expanded', 'false');
     document.getElementById('userProfileBtn')?.setAttribute('aria-expanded', 'false');
-}
-
-async function loadNotifications() {
-    try {
-        const { notifications, unreadCount } = await apiRequest('/api/notifications');
-        const notifList = document.getElementById('notifList');
-        const notifBadge = document.getElementById('notifBadge');
-        const notifBtn = document.getElementById('notifBtn');
-        const markAllReadBtn = document.getElementById('markAllReadBtn');
-        if (!notifList) return;
-
-        notifList.replaceChildren();
-        if (notifications.length === 0) {
-            const emptyState = document.createElement('div');
-            emptyState.className = 'empty-state';
-            emptyState.style.cssText = 'padding: 18px 12px; text-align: center;';
-            const message = document.createElement('p');
-            message.textContent = 'No notifications yet';
-            emptyState.append(message);
-            notifList.append(emptyState);
-        } else {
-            notifications.forEach(notification => {
-                const item = document.createElement('button');
-                item.type = 'button';
-                item.className = `notif-item${notification.isRead ? '' : ' unread'}`;
-                item.dataset.notificationId = notification.id;
-                item.dataset.feedbackId = notification.feedbackId;
-                item.dataset.type = notification.type;
-                item.setAttribute('aria-label', notification.detail);
-
-                const icon = document.createElement('span');
-                icon.className = 'notif-icon-wrap';
-                icon.setAttribute('aria-hidden', 'true');
-                icon.innerHTML = notification.type === 'comment' ? SVGS.comment : SVGS.check;
-
-                const content = document.createElement('span');
-                content.className = 'notif-content';
-                const detail = document.createElement('p');
-                detail.textContent = notification.detail;
-                const time = document.createElement('span');
-                time.className = 'notif-time';
-                time.textContent = new Date(notification.createdAt).toLocaleString();
-                content.append(detail, time);
-                item.append(icon, content);
-                notifList.append(item);
-            });
-        }
-
-        if (notifBadge) {
-            notifBadge.textContent = unreadCount > 99 ? '99+' : String(unreadCount);
-            notifBadge.style.display = unreadCount > 0 ? 'inline-flex' : 'none';
-        }
-        if (notifBtn) {
-            notifBtn.setAttribute(
-                'aria-label',
-                unreadCount > 0 ? `Notifications, ${unreadCount} unread` : 'Notifications'
-            );
-        }
-        if (markAllReadBtn) markAllReadBtn.style.display = unreadCount > 0 ? 'block' : 'none';
-    } catch (error) {
-        console.error('Unable to load notifications:', error);
-        showToast(error.message);
-    }
 }
 
 /* ==========================================================================
@@ -543,8 +446,7 @@ function triggerSearchFilter(query) {
     dashCards.forEach(card => {
         const title = card.querySelector('.suggestion-title')?.textContent.toLowerCase() || '';
         const snippet = card.querySelector('.suggestion-snippet')?.textContent.toLowerCase() || '';
-        const category = card.querySelector('.tag-badge')?.textContent.toLowerCase() || '';
-        if (!query || title.includes(query) || snippet.includes(query) || category.includes(query)) {
+        if (!query || title.includes(query) || snippet.includes(query)) {
             card.style.display = 'flex';
             dashVisibleCount++;
         } else {
@@ -566,8 +468,7 @@ function triggerSearchFilter(query) {
     communityCards.forEach(card => {
         const title = card.querySelector('.item-title')?.textContent.toLowerCase() || '';
         const desc = card.querySelector('.item-description')?.textContent.toLowerCase() || '';
-        const category = card.dataset.category?.toLowerCase() || '';
-        if (!query || title.includes(query) || desc.includes(query) || category.includes(query)) {
+        if (!query || title.includes(query) || desc.includes(query)) {
             card.style.display = 'flex';
             commVisibleCount++;
         } else {
@@ -1084,7 +985,6 @@ function addNewFeedback(feedback, renderOnly = false) {
         const newDashCard = document.createElement('div');
         newDashCard.className = 'card suggestion-card';
         newDashCard.dataset.feedbackId = id;
-        newDashCard.dataset.category = category;
         newDashCard.innerHTML = `
             <div class="avatar-circle">
                 ${SVGS.user}
