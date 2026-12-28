@@ -910,7 +910,8 @@ const staticFiles = [
     '/stakeholders.js',
     '/faculty.js',
     '/onboarding.js',
-    '/images/safe-logo.png'
+    '/images/safe-logo.png',
+    '/images/campus.jpg'
 ];
 
 app.get(staticFiles, (request, response, next) => {

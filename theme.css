@@ -58,3 +58,10 @@ button:not(:disabled):active, .btn:active { transform: scale(.97); }
 .to-top[hidden] { display: none; }
 
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Faded campus photo behind every page */
+html { background: var(--bg-page, #f4f6fb); }
+body { background: transparent !important; isolation: auto; }
+body::before { content: ""; position: fixed; inset: 0; z-index: -1; pointer-events: none; background: url("/images/campus.jpg") center / cover no-repeat; opacity: .18; }
+[data-theme="dark"] body::before { opacity: .08; }
+:is(main, .main-wrapper, .dashboard-content, .main-content, .workspace, .app-container, .dashboard-container, .landing-container, .hero-section, .view-section, .page-footer, footer) { background: transparent !important; }
