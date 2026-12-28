@@ -802,7 +802,7 @@ function initFeedbackForms() {
     if (feedbackText && dashCharCounter) {
         feedbackText.addEventListener('input', () => {
             const len = feedbackText.value.length;
-            dashCharCounter.textContent = `${len} / 400`;
+            dashCharCounter.textContent = `${len} / 800`;
             if (len >= 380) dashCharCounter.style.color = '#ef4444';
             else dashCharCounter.style.color = 'var(--text-muted)';
         });
@@ -833,7 +833,7 @@ function initFeedbackForms() {
                 addNewFeedback(feedback);
                 subjectInput.value = '';
                 feedbackText.value = '';
-                dashCharCounter.textContent = '0 / 400';
+                dashCharCounter.textContent = '0 / 800';
                 categorySelect.value = 'Facilities';
                 dashboardAnonymous.checked = false;
                 localStorage.removeItem('safe_cspc_draft');
@@ -991,7 +991,7 @@ function addNewFeedback(feedback, renderOnly = false) {
             </div>
             <div class="suggestion-content">
                 <div class="badge-row">
-                    <span class="tag-badge">${safeCategory}</span>
+                    <span class="tag-badge">${safeCategory}</span><span class="status-note">${escapeHtml(status)}</span>
                     ${privateBadge}
                 </div>
                 <h3 class="suggestion-title">${safeSubject}</h3>
@@ -1394,7 +1394,7 @@ function restoreDrafts() {
             if (draft.feedback) {
                 document.getElementById('feedbackText').value = draft.feedback;
                 const counter = document.getElementById('dashCharCounter');
-                if (counter) counter.textContent = `${draft.feedback.length} / 400`;
+                if (counter) counter.textContent = `${draft.feedback.length} / 800`;
             }
             if (draft.category) document.getElementById('categorySelect').value = draft.category;
         } catch (e) {

@@ -85,6 +85,8 @@
         <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
         <!-- Custom CSS -->
         <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="/theme.css">
+    <script src="/ui.js"></script>
     </head>
 <body>
     <!-- Top Site Header with CSPC S.A.F.E. Branding -->
@@ -256,15 +258,16 @@
                         <div class="card feedback-form-card">
                             <form id="feedbackForm" onsubmit="return false;">
                                 <div class="form-group">
-                                    <input type="text" id="subjectInput" class="form-control" placeholder="Subject" required maxlength="100">
+                                    <label class="visible-label" for="subjectInput">Subject</label>
+<input type="text" id="subjectInput" class="form-control" placeholder="Short title of your concern" required maxlength="100">
                                 </div>
 
                                 <div class="form-group">
                                     <div class="label-row">
                                         <label for="feedbackText" class="form-label">Your feedback or suggestion</label>
-                                        <span class="char-counter" id="dashCharCounter">0 / 400</span>
+                                        <span class="char-counter" id="dashCharCounter">0 / 800</span>
                                     </div>
-                                    <textarea id="feedbackText" class="form-control feedback-textarea" placeholder="Share your suggestions, issues or improvements..." rows="4" required maxlength="400"></textarea>
+                                    <textarea id="feedbackText" class="form-control feedback-textarea" placeholder="Share your suggestions, issues or improvements..." rows="4" required maxlength="800"></textarea>
                                 </div>
 
                                 <div class="form-group">

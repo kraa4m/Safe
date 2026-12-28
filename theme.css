@@ -1,0 +1,60 @@
+/* CSPC palette: blue, white and yellow */
+:root { --cspc-navy: #0b2e6f; --cspc-blue: #1549a8; --cspc-gold: #f5b800; }
+
+:root:not([data-theme="dark"]) {
+    --bg-page: #f4f6fb; --workspace-bg: #f4f6fb;
+    --teal-primary: #1549a8; --teal-hover: #0b2e6f; --teal-light: #e8effc;
+    --sidebar-bg: #0b2e6f; --sidebar-active: #1549a8;
+    --field-border: #cbd5e1;
+    --header-bg: #ffffff; --header-border: #e2e8f0; --text-headline: #0b2e6f;
+    --brand-teal: #1549a8; --btn-green: #1549a8; --btn-green-hover: #0b2e6f;
+    --btn-green-shadow: rgba(11, 46, 111, 0.28);
+}
+:root:not([data-theme="dark"]) header { background: #fff; }
+header { border-bottom: 4px solid var(--cspc-gold) !important; }
+
+/* Landing page */
+.hero-headline { font-family: Inter, sans-serif; letter-spacing: 0; font-weight: 800; text-transform: none; }
+.btn-get-started { background: var(--cspc-gold) !important; color: var(--cspc-navy) !important; }
+.nav-action-btn { white-space: nowrap; }
+.brand-logo-frame { width: 29px; overflow: hidden; }
+.brand-logo-icon { width: auto; height: 34px; max-width: none; object-fit: cover; object-position: left; }
+
+/* Dashboards */
+.visible-label { display: block; font-weight: 600; margin-bottom: 8px; }
+.status-note { display: inline-block; margin-left: 8px; padding: 3px 10px; border-radius: 99px;
+    background: #fff4cc; color: #5c4400; font-size: 12px; font-weight: 600; }
+
+@media (max-width: 600px) {
+    .header-nav { gap: 4px; }
+    .nav-action-btn { font-size: 13px; padding: 6px; }
+    .nav-action-btn .nav-icon { display: none; }
+    :is(.stats-grid, .metrics-grid, .admin-stats-grid, .stats-cards-grid) { grid-template-columns: 1fr 1fr !important; gap: 10px; }
+}
+
+:root:not([data-theme="dark"]) .btn-primary, button[type="submit"] { background: var(--cspc-blue) !important; color: #fff !important; }
+:has(> .card #subjectInput) { align-items: start !important; }
+.card:has(#subjectInput) { align-self: start !important; height: auto !important; min-height: 0 !important; }
+
+/* Interactions */
+button, .btn, .card, .nav-item, input, select, textarea, a { transition: background-color .18s, border-color .18s, box-shadow .18s, transform .18s; }
+button:not(:disabled):hover, .btn:hover { filter: brightness(1.05); }
+button:not(:disabled):active, .btn:active { transform: scale(.97); }
+.suggestion-card:hover, .stat-card:hover { transform: translateY(-2px); box-shadow: 0 8px 22px rgba(11,46,111,.12); }
+:is(input, select, textarea):focus-visible { outline: 3px solid var(--cspc-blue) !important; outline-offset: 1px; }
+:is(button, a):focus-visible { outline: 3px solid var(--cspc-gold) !important; outline-offset: 2px; }
+
+/* Anonymous option as a toggle switch that also works with the keyboard */
+.checkbox-container input { display: block !important; position: absolute; opacity: 0; width: 1px; height: 1px; }
+.checkbox-container .checkbox-custom { position: relative; width: 40px !important; height: 22px !important; flex-shrink: 0; border-radius: 99px !important; background: #cbd5e1; border: 0; }
+.checkbox-container .checkbox-custom::after { content: "" !important; display: block !important; position: absolute; top: 3px !important; left: 3px !important; width: 16px !important; height: 16px !important; border: 0 !important; border-radius: 50%; background: #fff; transform: none !important; transition: left .2s; }
+.checkbox-container input:checked + .checkbox-custom { background: var(--cspc-blue) !important; }
+.checkbox-container input:checked + .checkbox-custom::after { left: 21px !important; }
+.checkbox-container input:focus-visible + .checkbox-custom { outline: 3px solid var(--cspc-gold); outline-offset: 2px; }
+
+.pw-toggle { display: block; margin: 6px 0 0 auto; background: none; border: 0; color: #1549a8; font-weight: 600; cursor: pointer; }
+[data-theme="dark"] .pw-toggle { color: #93c5fd; }
+.to-top { position: fixed; right: 18px; bottom: 18px; z-index: 50; width: 44px; height: 44px; border: 0; border-radius: 50%; background: var(--cspc-navy); color: #fff; font-size: 20px; cursor: pointer; }
+.to-top[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
