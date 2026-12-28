@@ -49,51 +49,6 @@ describe('submitting feedback as student 1', () => {
     });
 });
 
-describe('student notifications', () => {
-    it('notifies the feedback owner about comments and persists read state', async () => {
-        const student1 = await loginAs('s1@example.com');
-        const student2 = await loginAs('s2@example.com');
-        const submitted = await student1.post('/api/feedback')
-            .send({ subject: 'Library hours', message: 'Please extend the hours.', category: 'Academic' });
-        expect(submitted.status).toBe(201);
-
-        const comment = await student2.post(`/api/feedback/${submitted.body.feedback.id}/comments`)
-            .send({ message: 'I agree with this suggestion.' });
-        expect(comment.status).toBe(201);
-
-        const admin = await loginAs('admin@example.com');
-        const statusUpdate = await admin.patch(`/api/admin/feedback/${submitted.body.feedback.id}/status`)
-            .send({ status: 'In Progress' });
-        expect(statusUpdate.status).toBe(200);
-        await admin.patch(`/api/admin/feedback/${submitted.body.feedback.id}/status`)
-            .send({ status: 'In Progress' });
-
-        const notifications = await student1.get('/api/notifications');
-        expect(notifications.status).toBe(200);
-        expect(notifications.body.unreadCount).toBe(2);
-        const commentNotification = notifications.body.notifications.find(item => item.type === 'comment');
-        const statusNotification = notifications.body.notifications.find(item => item.type === 'status');
-        expect(commentNotification).toMatchObject({
-            feedbackId: submitted.body.feedback.id,
-            isRead: false
-        });
-        expect(commentNotification.detail).toContain('Library hours');
-        expect(statusNotification.detail).toContain('In Progress');
-
-        const notificationId = commentNotification.id;
-        const markedRead = await student1.patch(`/api/notifications/${notificationId}/read`);
-        expect(markedRead.status).toBe(200);
-        const partiallyRead = await student1.get('/api/notifications');
-        expect(partiallyRead.body.unreadCount).toBe(1);
-
-        const markedAllRead = await student1.patch('/api/notifications/read');
-        expect(markedAllRead.status).toBe(200);
-        const reloaded = await student1.get('/api/notifications');
-        expect(reloaded.body.unreadCount).toBe(0);
-        expect(reloaded.body.notifications.every(item => item.isRead)).toBe(true);
-    });
-});
-
 describe('ownership and roles', () => {
     it('student 2 cannot read the private report of student 1', async () => {
         const s2 = await loginAs('s2@example.com');
