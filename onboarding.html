@@ -12,27 +12,7 @@
     <!-- Custom Onboarding Stylesheet -->
     <link rel="stylesheet" href="onboarding.css">
 
-    <!-- Active Session Route Guard -->
-   <!-- Automatically Terminate Session on Returning to Onboarding Page -->
-   <script>
-    async function revokeSessionOnLanding() {
-        try {
-            await fetch('/api/auth/logout', {
-                method: 'POST',
-                headers: { 'Accept': 'application/json' },
-                cache: 'no-store'
-            });
-        } catch (err) {}
-    }
 
-    // Kill session on page load
-    revokeSessionOnLanding();
-
-    // Kill session when navigating back to onboarding via browser history
-    window.addEventListener('pageshow', () => {
-        revokeSessionOnLanding();
-    });
-</script>
     <link rel="stylesheet" href="/theme.css">
     <script src="/ui.js"></script>
 </head>

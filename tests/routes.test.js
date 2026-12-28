@@ -1,6 +1,6 @@
 const request = require('supertest');
 const { app, closeDatabase, initializeDatabase } = require('../app');
-const { loginAs } = require('./helpers/session');
+const { csrfFrom, loginAs } = require('./helpers/session');
 
 const PRIVATE = '/api/feedback/00000000-0000-0000-0000-000000000007/comments';
 
@@ -30,6 +30,7 @@ describe('submitting feedback as student 1', () => {
             .send({ subject: 'Broken fan', message: 'Not working', category: 'Facilities' });
         expect(res.status).toBe(201);
         expect(res.body.feedback.status).toBe('Just Submitted');
+        expect(res.body.feedback.id).toMatch(/^[0-9a-f-]{36}$/i);
     });
 
     it('refuses a POST without a CSRF token', async () => {
@@ -71,5 +72,29 @@ describe('ownership and roles', () => {
         const admin = await loginAs('admin@example.com');
         const res = await admin.get('/api/admin/feedback');
         expect(res.status).toBe(200);
+    });
+});
+
+describe('session persistence', () => {
+    it('keeps a signed-in session through a database reconnect and page reload', async () => {
+        const student = await loginAs('s1@example.com');
+        const dashboard = await student.get('/index.html');
+        expect(dashboard.status).toBe(200);
+        expect(dashboard.text).not.toContain('navigator.sendBeacon');
+
+        const onboarding = await student.get('/onboarding.html');
+        expect(onboarding.status).toBe(200);
+        expect(onboarding.text).not.toContain('revokeSessionOnLanding');
+
+        await closeDatabase();
+        await initializeDatabase();
+
+        const reloadedDashboard = await student.get('/index.html');
+        expect(reloadedDashboard.status).toBe(200);
+
+        const logout = await student.post('/api/auth/logout')
+            .set('X-CSRF-Token', await csrfFrom(student));
+        expect(logout.status).toBe(200);
+        expect((await student.get('/index.html')).status).toBe(303);
     });
 });

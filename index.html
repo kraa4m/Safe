@@ -13,9 +13,7 @@
     
         <!-- Student Portal Route Guard & Navigation Security -->
         <script>
-            let authRedirecting = false;
             function redirectToPortal(path) {
-                authRedirecting = true;
                 window.location.replace(path);
             }
             async function checkStudentAuth() {
@@ -71,10 +69,6 @@
                 checkStudentAuth();
             });
         
-            // Automatically destroy session on the server whenever user leaves index.html
-            window.addEventListener('pagehide', () => {
-                if (!authRedirecting) navigator.sendBeacon('/api/auth/logout');
-            });
         </script>
     
         <!-- Google Font: Inter -->

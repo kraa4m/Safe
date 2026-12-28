@@ -839,7 +839,7 @@ function initFeedbackForms() {
                 localStorage.removeItem('safe_cspc_draft');
                 localStorage.removeItem('schoolvoice_draft');
                 triggerConfetti();
-                showToast('Feedback submitted to CSPC S.A.F.E.!');
+                showToast(`Feedback submitted to CSPC S.A.F.E.! Ticket #${feedback.id.slice(0, 8).toUpperCase()}`);
             } catch (error) {
                 console.error('Unable to submit feedback:', error);
                 showToast(error.message);
